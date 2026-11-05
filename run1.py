@@ -4,6 +4,25 @@
 # TWO POINTERS AND HASHMAPS AND BASICS
 ############################################################# 
 
+
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        # BOYER MOORE VOTING ALGORITHM
+        # THE IDEA IS TO KEEP DELETING PAIRS OF DIFFERENT ELEMENTS. 
+        # AT THE END WE WILL BE LEFT WITH ONE DISTINCT ELEMENT
+
+        candidate, count = None, 0
+        for x in nums:
+            if count == 0:
+                candidate = x   # IF WE DO NOT HAVE ANY CANDIDATE SELECT THE NEW ONE
+            if x == candidate:
+                count += 1      # SAME ELEMENT, INCREMENT ITS COUNT BY ONE
+            else:
+                count -= 1      # NEW ELEMENT, DELETE ONE OF THE ENTRIES OF THE CANDIDATE
+        return candidate
+    
+############################################################# 
+
 from typing import List
 
 class Solution:
