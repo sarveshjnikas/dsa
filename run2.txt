@@ -1,10 +1,6 @@
 class Solution:
     def minWindow(self, s, t):
         
-
-
-
-
 class Solution:
     def findSpecialInteger(self, arr):
         candidates = {} # WILL HOLD THE THREE CANDIDATES
@@ -27,3 +23,19 @@ class Solution:
         for candidate in candidates:
             if arr.count(candidate) >  len(arr) //4:
                 return candidate
+
+
+class Solution:
+    def majorityElement(self, nums):
+        candidate, count = None, 0
+        for i in range(len(nums)):
+            if candidate == None:
+                candidate = nums[i]
+
+            if nums[i] == candidate:
+                count += 1
+            else:
+                count -= 1
+                if count == 0:
+                    candidate = None
+        return candidate
