@@ -39,3 +39,31 @@ class Solution:
                 if count == 0:
                     candidate = None
         return candidate
+
+class Node:
+    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):
+        self.val = int(x)
+        self.next = next
+        self.random = random
+class Solution:
+    def copyRandomList(self, head):
+        seen = {}
+
+        # CREATE THE COPY OF THE LINKED LIST
+        tocopy = head
+        dummy = Node(0)
+        copied = dummy
+
+        while tocopy:
+            copied.next = Node(tocopy.val)
+            seen[tocopy] = copied.next
+
+            copied = copied.next
+            tocopy = tocopy.next
+
+        # COPY THE POINTERS TO THE RANDOM NODES
+        ptr = head
+        while ptr:
+            seen[ptr].random = seen[ptr.random] if ptr.random in seen else None
+            ptr = ptr.next
+        return dummy.next
