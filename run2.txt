@@ -77,23 +77,45 @@ class Solution:
                 routes[source].append((desti, price))
             else:
                 routes[source] = [(desti, price)]
-
-        
         min_cost = float("inf")
         q = deque()
         q.append((src,0,0))
         seen = {src:0}
-
         while q:
             node, sofar, level = q.popleft()
-
             if node == dst:
                 min_cost = min(min_cost, sofar)
-
             if node in routes:
                 for child, cost in routes[node]:
                     if (child not in seen or cost+sofar < seen[child]) and level <= k+1:
                         q.append((child, cost+sofar, level+1))
                         seen[child] = cost+sofar
-
         return min_cost if min_cost != float("inf") else -1
+
+
+class Solution:
+    def findItinerary(self, tickets):
+
+        return 
+
+class Solution:
+    def minimumEffortPath(self, heights):
+       # THE FIRST DIRECTION TOWARDS SOLVING THIS THAT SEEMS PROMISING IS SOME SORT OF WORKING BACKWARDS FROM THE BOTTOM RIGHT CORNER
+        m, n = len(heights), len(heights[0])
+        efforts = [[float("inf")]*n for _ in range(m)]
+        efforts[m-1][n-1] = 0
+        h = [(0, (m-1, n-1))]
+        directions = [(0,1),(1,0),(0,-1),(-1,0)]
+        seen = {(m-1,n-1)}
+        while h:
+            e, (r,c) = heapq.heappop(h)
+            seen.add((r,c))
+            for dr, dc in directions:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < m and 0 <= nc < n and (nr,nc) not in seen:
+                    eff = abs(heights[nr][nc]-heights[r][c])
+                    ne = max(e, eff)
+                    if ne < efforts[nr][nc]:
+                        efforts[nr][nc] = ne
+                        heapq.heappush(h, (ne, (nr,nc)))
+        return efforts[0][0]
