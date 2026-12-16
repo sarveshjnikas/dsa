@@ -119,3 +119,31 @@ class Solution:
                         efforts[nr][nc] = ne
                         heapq.heappush(h, (ne, (nr,nc)))
         return efforts[0][0]
+
+
+class Solution:
+    def findAnagrams(self, s, p):
+        indices = []
+        lp = len(p)
+        ls = len(s)
+        if lp > ls:
+            return indices
+        p_count =  Counter(p)
+        s_count = {}
+        for i in range(ls):
+            if i <= lp - 1:
+                s_count[s[i]] =   s_count.get(s[i], 0) + 1
+            else:
+                s_count[s[i-lp]] -= 1
+                if s_count[s[i-lp]] ==0:
+                    del s_count[s[i-lp]]
+                s_count[s[i]] =  s_count.get(s[i], 0) + 1
+                if p_count == s_count:
+                    indices.append(i-lp+1)
+        return indices
+
+class Solution:
+    def eventualSafeNode(self, graph):
+
+
+ 
