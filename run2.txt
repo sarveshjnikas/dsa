@@ -178,3 +178,24 @@ class Solution:
             return good + dfs(node.right,mx) + dfs(node.left,mx)
         dfs(root, float('-inf'))
         return ans
+
+class Solution:
+    def maxCoins(self, nums):
+        ans = 
+        return ans
+
+class Solution:
+    def flatten(self, root):
+        def dfs(node):
+            if not node: return None
+
+            lt = dfs(node.left)     # TAIL OF THE LEFT CHAIN
+            rt = dfs(node.right)    # TAIL OF THE RIGHT CHAIN
+
+            if lt:
+                lt.right = node.right
+                node.right = node.left
+                node.left = None
+            return rt or lt or node
+        dfs(root)
+        return root
