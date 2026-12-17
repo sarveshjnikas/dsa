@@ -199,3 +199,24 @@ class Solution:
             return rt or lt or node
         dfs(root)
         return root
+
+
+# SIEVE OF ERATOSTHENES
+class Solution:
+    def countPrimes(self, n):
+        primes = [-1]*n 
+
+        def markNotPrimes(k):
+            mul = k
+            primes[i*i::i] = [0]* len(range(i*i, n, i))
+            while k*mul < n:
+                primes[k*mul] = 0
+                mul += 1
+
+        for i in range(2, n):
+            if primes[i] == 0: 
+                continue
+            primes[i] = 1
+            markNotPrimes(i)
+
+        return primes.count(1)
