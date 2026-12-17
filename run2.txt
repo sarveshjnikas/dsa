@@ -143,7 +143,22 @@ class Solution:
         return indices
 
 class Solution:
-    def eventualSafeNode(self, graph):
+    def eventualSafeNodes(self, graph):
+        ans = []
+        states = [0]*len(graph) # 0: UNVISITED, 1: IN-PROGRESS, 2: SAFE
 
+        def dfs(i):
+            if states[i] == 1: return False
+            if states[i] == 2: return True
+            states[i] = 1
+            
+            for nei in graph[i]:
+                if not dfs(nei): return False
+            states[i] = 2
+            return True
 
- 
+        for i in range(len(graph)):
+            states[i] == 1
+            if dfs(i):
+                ans.append(i)
+        return ans
