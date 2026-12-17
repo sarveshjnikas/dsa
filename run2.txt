@@ -162,3 +162,19 @@ class Solution:
             if dfs(i):
                 ans.append(i)
         return ans
+
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.right = right
+        self.left = left
+
+class Solution:
+    def goodNodes(self, root: TreeNode):
+        def dfs(node, mx):
+            if not node: return 
+            good = 1 if mx <= node.val else 0
+            mx = max(mx, node.val)
+            return good + dfs(node.right,mx) + dfs(node.left,mx)
+        dfs(root, float('-inf'))
+        return ans
