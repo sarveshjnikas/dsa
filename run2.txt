@@ -220,3 +220,32 @@ class Solution:
             markNotPrimes(i)
 
         return primes.count(1)
+
+
+from collections import Counter
+class Solution:
+    def minWindow(self, s, t):
+        dt = Counter(t)
+        need = len(dt)
+        ds = {}
+        left = 0
+        c = 0
+        le = float("inf")
+        best = ""
+
+        for right in range(len(s)):
+            ch = s[right]
+            ds[ch] = ds.get(ch, 0) + 1
+            if ch in dt and ds[ch] == dt[ch]:
+                c += 1
+                while c == need:
+                    if le > right - left + 1:
+                        le = right - left + 1
+                        best = s[left:right+1]
+                    chr = s[left] # THE CHARACTER BEING REMOVED
+                    ds[chr] -= 1                        
+                    if chr in dt and ds[chr] < dt[chr]: # REMOVING THE CHARACTER MAKES THE WINDOW INVALID:
+                        c -= 1
+                    left += 1
+        return best
+    
