@@ -285,3 +285,43 @@ class Solution:
 
         # TIME COMPLEXITY : FOR N NODES WE ARE PUSHING TO A HEAP OF SIZE K. O(Nlogk)
         # SPACE COMPLEXITY : WE ARE STORING A HEAP OF SIZE K. O(k)
+
+# BRUTE FORCE: RUNNING BFS FOR EACH NODE
+from collections import deque
+class Solution:
+    def findRedundantConnection(self, edges):
+        # INTUITION SEEMS THAT KEEP ADDING THE EDGES AND AS SOON AS WE ADD AN EDGE THAT CREATE A CYCLE THAT IS OUR ANSWER. 
+        # BEFORE ADDING (u,v) WE ASK DO u AND v ALREADY REACH EACH OTHER?
+        reachable = {} # NODE : [NODES REACHABLE]
+
+        def connected(u,v):
+            seen = set(u)
+            q = deque([u])
+            while q:
+                src = q.popleft()
+                for nei in reachable.get(src, []):
+                    if nei == v:
+                            return True
+
+                    if nei not in seen:
+                        q.append(nei)
+                        seen.add(nei)
+            return False
+
+        for u, v in edges:
+            # CHECK IF u AND v ARE CONNECTED
+            con = connected(u,v)
+            if con:
+                return [u, v]
+
+            # ELSE ADD THEM AS EACH OTHERS NEIGHBOURS
+            us = reachable.get(u, set())
+            us.add(v)
+            reachable[u] = us
+
+            uv = reachable.get(v, set())
+            uv.add(u)
+            reachable[v] = uv
+        return 
+
+# [[1,2],[1,3],[2,3]]
