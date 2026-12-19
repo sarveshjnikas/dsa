@@ -357,3 +357,81 @@ class Solution:
 
 # TIME COMPLEXITY WITH PATH COMPRESSION IS N*(AVG TIME FOR FIND: logN) = N*logN
 # SPACE COMPLEXITY IS O(N), STORING THE PARENT OF EACH NODE
+
+
+class Solution:
+    def splitArray(self, nums, k):
+        ans = float("inf)
+        left = 0
+        right = sum(numsxqqq)
+        for 
+        return ans
+{
+    foo: (1, )
+}
+
+
+import heapq
+class TimeMap:
+    def __init__(self):
+        self.keys = {}
+
+    def set(self, key, value, timestamp):
+        if key in self.keys:
+            heapq.heappush(self.keys[key], (timestamp, value))
+        else:
+            self.keys[key] = [(timestamp, value)]
+
+    def get(self, key, timestamp):
+        if key not in self.keys:
+            return ""
+
+        arr = self.keys[key]
+        left = 0 
+        right = len(arr) - 1
+
+        while left <= right:
+            mid = (left + right) // 2
+            if timestamp == arr[mid][0]:
+                return arr[mid][1]
+            elif timestamp > arr[mid][0]:
+                left = mid + 1
+            else:
+                right = mid - 1
+        return arr[right][1] if right >= 0 else ""
+
+
+import heapq
+class MedianFinder:
+    def __init__(self):
+        self.first_heap = [] # POPPING WILL GIVE THE MAX OF LEFT HALF
+        self.second_heap = [] # POPPING WILL GIVE THE MIN OF RIGHT HALF
+
+    def addNum(self, num):
+        if len(self.first_heap) == len(self.second_heap):
+            if num > (self.second_heap[0] if self.second_heap else float('-inf')):
+                heapq.heappush(self.second_heap, num)
+            else:
+                heapq.heappush(self.first_heap, -num)
+        elif len(self.first_heap) > len(self.second_heap):
+            if num > self.second_heap[0]:
+                heapq.heappush(self.second_heap, num)
+            else:
+                heapq.heappush(self.first_heap, -num)
+                t = heapq.heappop(self.first_heap)
+                heapq.heappush(self.second_heap, -t)
+        else:
+            if num > self.second_heap[0]:
+                heapq.heappush(self.second_heap, num)
+                t = heapq.heappop(self.second_heap)
+                heapq.heappush(self.first_heap, -t)
+            else:
+                heapq.heappush(self.first_heap, -num)
+
+    def findMedian(self):
+        if len(self.first_heap) == len(self.second_heap):
+            return 0.5 * (self.second_heap[0] - self.first_heap[0])
+        elif len(self.first_heap) > len(self.second_heap):
+            return -1 * self.first_heap[0]
+        else:
+            return self.second_heap[0]
