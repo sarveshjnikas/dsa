@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA learnings</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#f7f6f3;--card:#ffffff;--fg:#2b2a33;--mute:#6f6d7a;--line:#e6e3dc;
+  --accent:#5b6cf0;--accent-soft:#eceefe;--good:#2f9e6e;--good-soft:#e5f5ee;
+  --warn:#d9822b;--warn-soft:#fdf1e4;--bad:#d14b5a;--bad-soft:#fbe9eb;
+  --code-bg:#f3f2ef;--purple:#8a5cd6;--purple-soft:#f1eafc;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16161c;--card:#1f1f27;--fg:#e6e4ee;--mute:#9a98a8;--line:#2f2e3a;
+  --accent:#8b97ff;--accent-soft:#272a48;--good:#5cc79a;--good-soft:#1c3229;
+  --warn:#f0a45a;--warn-soft:#3a2b1b;--bad:#f07b88;--bad-soft:#3a1f24;
+  --code-bg:#17171d;--purple:#b391f0;--purple-soft:#2c2340;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:2rem;padding:1.5rem}
+nav{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:14px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 .5rem}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.28rem .6rem;border-radius:8px;color:var(--fg);text-decoration:none}
+nav a:hover{background:var(--accent-soft);color:var(--accent)}
+nav a .dot{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none}
+main{min-width:0}
+header{margin-bottom:1.5rem}
+header h1{font-size:2rem;margin:0 0 .3rem;letter-spacing:-.02em}
+header p{margin:.2rem 0;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.6rem;margin:0 0 1.4rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h2{margin:0 0 .8rem;font-size:1.3rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.card h2 .num{background:var(--accent-soft);color:var(--accent);border-radius:8px;font-size:.85rem;padding:.1rem .5rem;font-weight:700}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:.1rem .6rem;white-space:nowrap}
+.tag.weak{background:var(--warn-soft);color:var(--warn)}
+.tag.when{background:var(--accent-soft);color:var(--accent)}
+.tag.trick{background:var(--good-soft);color:var(--good)}
+.tag.pit{background:var(--bad-soft);color:var(--bad)}
+.tag.tpl{background:var(--purple-soft);color:var(--purple)}
+.part{margin:1rem 0 0}
+.part>.tag{display:inline-block;margin-bottom:.35rem}
+.part ul,.card>ul{margin:.2rem 0;padding-left:1.2rem}
+li{margin:.25rem 0}
+.when-box{background:var(--accent-soft);border-radius:10px;padding:.6rem .9rem}
+.when-box .tag{background:var(--card)}
+.pit-box{background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:8px;padding:.6rem .9rem}
+.pit-box .tag{background:var(--card)}
+q{font-style:italic;color:var(--mute)}
+code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--code-bg);border:1px solid var(--line);border-radius:5px;padding:.05em .35em}
+pre{margin:.4rem 0;background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;font-size:13.5px;line-height:1.5}
+pre code{background:none;border:0;padding:0;font-size:inherit;white-space:pre}
+pre code.hljs{background:transparent;padding:0}
+figure{margin:1rem 0 .4rem;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--mute);margin-top:.3rem}
+svg text{fill:var(--fg);font-family:inherit;font-size:13px}
+svg .m{fill:var(--mute);font-size:12px}
+svg .box{fill:var(--card);stroke:var(--mute);stroke-width:1.2}
+svg .a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .g{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+svg .w{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+svg .r{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5}
+svg .ln{stroke:var(--mute);stroke-width:1.5;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:2;fill:none}
+svg .lnR{stroke:var(--bad);stroke-width:2;fill:none;stroke-dasharray:4 3}
+svg .lnG{stroke:var(--good);stroke-width:2;fill:none;stroke-dasharray:4 3}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:.6rem}
+th,td{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none;columns:2}.two{grid-template-columns:1fr}}
+.ctl{display:flex;align-items:center;justify-content:center;gap:.35rem;margin-top:.5rem;flex-wrap:wrap}
+.ctl button{font:inherit;font-size:13px;line-height:1;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:.4rem .6rem;cursor:pointer;min-width:2.2rem}
+.ctl button:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.ctl button.play{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ctl .cnt{font-size:12px;color:var(--mute);min-width:3.2rem;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;margin-top:.45rem;min-height:1.5em;color:var(--fg);background:var(--accent-soft);border-radius:8px;padding:.35rem .7rem;display:inline-block;max-width:100%}
+figure.anim svg [data-k]{transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .4s,width .55s,x .55s}
+figure.anim svg rect,figure.anim svg circle{transition:fill .35s,stroke .35s,opacity .35s,width .55s,height .55s,y .55s}
+figure.anim svg .enter{opacity:0}
+figure.anim svg .hot{stroke-width:3}
+@media (prefers-reduced-motion:reduce){figure.anim svg *{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker>
+<marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs></svg>
+<div class="wrap">
+<nav>
+<h2>Topics</h2>
+<a href="#t0">0 · Before any problem</a>
+<a href="#t1">1 · Hashmaps &amp; counting</a>
+<a href="#t2">2 · Two pointers</a>
+<a href="#t3">3 · Sliding window</a>
+<a href="#t4">4 · Prefix sum</a>
+<a href="#t5">5 · Binary search <span class="dot" title="weak spot"></span></a>
+<a href="#t6">6 · Monotonic stack</a>
+<a href="#t7">7 · Intervals</a>
+<a href="#t8">8 · Linked list</a>
+<a href="#t9">9 · Heaps <span class="dot" title="weak spot"></span></a>
+<a href="#t10">10 · Trees</a>
+<a href="#t11">11 · Graphs: BFS/DFS/topo</a>
+<a href="#t12">12 · Weighted shortest paths</a>
+<a href="#t13">13 · Union-Find <span class="dot" title="weak spot"></span></a>
+<a href="#t14">14 · Tries <span class="dot" title="weak spot"></span></a>
+<a href="#t15">15 · Backtracking</a>
+<a href="#t16">16 · Dynamic programming</a>
+<a href="#t17">17 · Greedy</a>
+<a href="#t18">18 · Design <span class="dot" title="weak spot"></span></a>
+<a href="#t19">19 · Bits &amp; math</a>
+<a href="#t20">20 · Python gotchas</a>
+</nav>
+<main>
+<header>
+<h1>DSA learnings</h1>
+<p>From my own learnings.txt, run1.py, run2.txt and solution comments. Patterns, in my words, so I don't have to redo every question.</p>
+<div class="legend"><span class="tag when">When to use</span><span class="tag trick">Core trick</span><span class="tag tpl">Template</span><span class="tag pit">My pitfalls</span><span class="tag weak">weak spot</span></div>
+</header>
+
+<section class="card" id="t0"><h2><span class="num">0</span>Before any problem</h2>
+<ul>
+<li>Say the brute force first, with its complexity. Then ask what work it repeats.</li>
+<li>Draw the start and the end state. <q>DRAW INITIAL AND FINAL LISTS AND THIS STEP BECOMES OBVIOUS.</q></li>
+<li>Constraints are hints. "solve in log time" means some kind of binary search. If n can be 2<sup>31</sup>, no array that big (Pow(x,n) blew memory).</li>
+<li>Prefix means the elements before i, suffix means the elements after i.</li>
+</ul></section>
+
+<section class="card" id="t1"><h2><span class="num">1</span>Hashmaps &amp; counting</h2>
+<div class="part when-box"><span class="tag when">When to use</span> "have I seen this", grouping (anagrams: sorted word or count tuple as the key), frequencies.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li><code>d.get(k, 0) + 1</code> for counts. <code>d.setdefault(k, []).append(x)</code> for lists.</li>
+<li><b>Boyer-Moore voting:</b> keep deleting pairs of different elements, and one candidate is left. For more than n/k, keep k-1 candidates: when a new value has no room, decrement them all and drop the zeros. Then <b>verify</b> each one with a count.</li>
+<li><b>Randomized set (O(1) insert/remove/random):</b> dict val→index plus a list. To remove, swap with the last element, then pop.</li>
+</ul></div>
+<figure data-anim="rset"><svg viewBox="0 0 560 160" width="560">
+<text x="20" y="14" class="m">remove(20)</text>
+<rect class="box" x="20" y="40" width="60" height="36" rx="6"/><text x="50" y="63" text-anchor="middle">10</text>
+<rect class="r" x="80" y="40" width="60" height="36" rx="6"/><text x="110" y="63" text-anchor="middle">20</text>
+<rect class="box" x="140" y="40" width="60" height="36" rx="6"/><text x="170" y="63" text-anchor="middle">30</text>
+<rect class="g" x="200" y="40" width="60" height="36" rx="6"/><text x="230" y="63" text-anchor="middle">40</text>
+<text x="50" y="92" class="m" text-anchor="middle">0</text><text x="110" y="92" class="m" text-anchor="middle">1</text><text x="170" y="92" class="m" text-anchor="middle">2</text><text x="230" y="92" class="m" text-anchor="middle">3</text>
+<path class="lnA" d="M230 38 C225 18,115 18,110 36" marker-end="url(#arA)"/>
+<text x="170" y="22" text-anchor="middle" class="m">1. copy last into the hole</text>
+<path class="ln" d="M272 58 L292 58" marker-end="url(#ar)"/>
+<rect class="box" x="300" y="40" width="60" height="36" rx="6"/><text x="330" y="63" text-anchor="middle">10</text>
+<rect class="g" x="360" y="40" width="60" height="36" rx="6"/><text x="390" y="63" text-anchor="middle">40</text>
+<rect class="box" x="420" y="40" width="60" height="36" rx="6"/><text x="450" y="63" text-anchor="middle">30</text>
+<rect class="box" x="480" y="40" width="60" height="36" rx="6" style="stroke-dasharray:4 3;opacity:.6"/><text x="510" y="63" text-anchor="middle" class="m">pop()</text>
+<text x="20" y="125">2. <tspan class="m">idx[40] = 1</tspan>   3. <tspan class="m">del idx[20]</tspan>   4. <tspan class="m">lst.pop()</tspan>   → all O(1)</text>
+<text x="20" y="150" class="m">Never delete from the middle of a list (O(n)). Move the hole to the end first.</text>
+</svg><figcaption>Randomized set: swap with last, then pop.</figcaption></figure>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul>
+<li><b>Longest consecutive:</b> the <code>min..max</code> array idea is O(range) and dies on <code>[0, 10**9]</code>. Use a set and start counting only where <code>x-1 not in set</code>.</li></ul></div>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">s = set(nums); best = 0
+for x in s:
+    if x - 1 not in s:          # x starts a run
+        y = x
+        while y + 1 in s: y += 1
+        best = max(best, y - x + 1)</code></pre></div>
+</section>
+
+<section class="card" id="t2"><h2><span class="num">2</span>Two pointers</h2>
+<div class="part when-box"><span class="tag when">When to use</span> the array is sorted (or you sort it), pairs or triplets, palindromes, container or water problems.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li><b>Trapping rain water:</b> the water at a bar depends on the tallest wall on the left and on the right. <q>IF LEFT MAX &lt; RIGHT MAX WE CAN BE CERTAIN IT IS LEFT MAX LIMITING THE LEFT POINTER</q>. Compute the left side and move left. O(1) space.</li>
+<li>3Sum: sort, fix i, two pointers on the rest, skip duplicates.</li>
+<li>Linked list: fast/slow pointers for the middle and for cycles. For "remove nth from end", start the fast pointer n ahead and use a dummy node <q>so that if head is removed it also works</q>.</li>
+</ul></div>
+<figure data-anim="trap"><svg viewBox="0 0 520 200" width="520">
+<text x="20" y="22">leftMax = 80 &lt; rightMax = 110</text>
+<text x="20" y="42" class="m">⇒ the left wall is the bottleneck: water[L] = leftMax − h[L]. Move L.</text>
+<line x1="30" y1="150" x2="450" y2="150" class="ln"/>
+<rect class="a" x="40" y="70" width="34" height="80"/>
+<rect class="g" x="80" y="70" width="34" height="50" style="opacity:.85"/>
+<rect class="box" x="80" y="120" width="34" height="30"/>
+<rect class="box" x="120" y="100" width="34" height="50"/>
+<rect class="box" x="160" y="130" width="34" height="20"/>
+<rect class="box" x="200" y="90" width="34" height="60"/>
+<rect class="box" x="240" y="140" width="34" height="10"/>
+<rect class="box" x="280" y="110" width="34" height="40"/>
+<rect class="box" x="320" y="125" width="34" height="25"/>
+<rect class="box" x="360" y="100" width="34" height="50"/>
+<rect class="a" x="400" y="40" width="34" height="110"/>
+<line x1="40" y1="70" x2="440" y2="70" class="lnG"/>
+<text x="57" y="170" text-anchor="middle" style="fill:var(--accent);font-weight:700">L</text>
+<text x="97" y="170" text-anchor="middle" class="m">L+1</text>
+<text x="417" y="170" text-anchor="middle" style="fill:var(--accent);font-weight:700">R</text>
+<path class="lnA" d="M60 185 L110 185" marker-end="url(#arA)"/>
+</svg><figcaption>Trapping rain water: the smaller max decides, so move that side.</figcaption></figure>
+</section>
+
+<section class="card" id="t3"><h2><span class="num">3</span>Sliding window</h2>
+<div class="part when-box"><span class="tag when">When to use</span> a contiguous subarray or substring with longest/shortest/count under some condition.</div>
+<div class="part"><span class="tag trick">Core trick</span>
+<p style="margin:.2rem 0"><q>INCREMENT RIGHT TILL THE WINDOW IS VALID. ONCE INVALID, MOVE LEFT ENOUGH TO MAKE IT VALID. KEEP UPDATING THE THING YOU ARE LOOKING FOR.</q></p><ul>
+<li>Fixed-size window (anagrams, permutation in string): add the right element, remove <code>s[i-len]</code>, and delete keys that reach 0 so the dict compare works.</li>
+<li>Min window substring: keep <code>need</code> = distinct chars, and <code>c</code> = chars whose count is met. While <code>c == need</code>, record the answer and shrink.</li>
+<li>Char replacement: the window is valid if <code>length - maxfreq &lt;= k</code>.</li>
+<li>Sliding window max uses a monotonic deque.</li>
+</ul></div>
+<figure data-anim="win"><svg viewBox="0 0 540 150" width="540">
+<text x="20" y="22" class="m">longest substring without repeats: adding s[r] = 'c' made the window invalid</text>
+<rect class="box" x="20" y="40" width="44" height="40" rx="6"/><text x="42" y="65" text-anchor="middle">a</text>
+<rect class="box" x="64" y="40" width="44" height="40" rx="6"/><text x="86" y="65" text-anchor="middle">b</text>
+<rect class="g" x="108" y="40" width="44" height="40" rx="6"/><text x="130" y="65" text-anchor="middle">c</text>
+<rect class="g" x="152" y="40" width="44" height="40" rx="6"/><text x="174" y="65" text-anchor="middle">a</text>
+<rect class="g" x="196" y="40" width="44" height="40" rx="6"/><text x="218" y="65" text-anchor="middle">d</text>
+<rect class="g" x="240" y="40" width="44" height="40" rx="6"/><text x="262" y="65" text-anchor="middle">e</text>
+<rect class="w" x="284" y="40" width="44" height="40" rx="6"/><text x="306" y="65" text-anchor="middle">c</text>
+<rect class="box" x="328" y="40" width="44" height="40" rx="6"/><text x="350" y="65" text-anchor="middle">f</text>
+<rect class="box" x="372" y="40" width="44" height="40" rx="6"/><text x="394" y="65" text-anchor="middle">g</text>
+<rect x="105" y="35" width="226" height="50" rx="9" fill="none" style="stroke:var(--accent);stroke-width:2.5"/>
+<text x="130" y="105" text-anchor="middle" style="fill:var(--accent);font-weight:700">l</text>
+<text x="306" y="105" text-anchor="middle" style="fill:var(--warn);font-weight:700">r</text>
+<path class="lnA" d="M130 118 L170 118" marker-end="url(#arA)"/><text x="180" y="122" class="m">shrink until valid (past the first 'c')</text>
+<path class="lnA" d="M306 138 L346 138" marker-end="url(#arA)"/><text x="356" y="142" class="m">then keep expanding</text>
+</svg><figcaption>Window = [l, r]. Right always grows; left only moves to repair validity.</figcaption></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">l = 0
+for r in range(n):
+    add(s[r])
+    while invalid():
+        remove(s[l]); l += 1
+    best = max(best, r - l + 1)</code></pre></div>
+</section>
+
+<section class="card" id="t4"><h2><span class="num">4</span>Prefix sum</h2>
+<div class="part when-box"><span class="tag when">When to use</span> subarray sum equals k, divisible by k, range sums, negatives present (so sliding window fails).</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li><code>pre[i] - pre[j]</code> = the sum of j+1..i. Store a count map of prefix sums seen so far, seeded with <code>{0: 1}</code>.</li>
+<li>Divisible by k: if two prefix sums have the same remainder mod k, the subarray between them is divisible by k.</li>
+<li><b>Difference array</b> (car pooling, intervals): <code>delta[start] += n; delta[end] -= n</code>, then a running sum.</li>
+</ul></div>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">seen = {0: 1}; pre = 0; ans = 0
+for x in nums:
+    pre += x
+    ans += seen.get(pre - k, 0)   # some earlier prefix == pre - k
+    seen[pre] = seen.get(pre, 0) + 1</code></pre></div>
+</section>
+
+<section class="card" id="t5"><h2><span class="num">5</span>Binary search (incl. on answer) <span class="tag weak">weak spot</span></h2>
+<div class="part when-box"><span class="tag when">When to use</span> sorted data, "log time", or <b>"min X such that feasible"</b> / "max X such that ok" (Koko, ship capacity, split array). The answer space is monotonic: if speed k works, k+1 works too.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>For the answer space, <code>lo</code> = best case and <code>hi</code> = a value that surely works (<code>max(piles)</code>, <code>sum(nums)</code>).</li>
+<li>When it ends: <b>left = first valid value, right = last invalid value.</b> TimeMap "latest ≤ t" returns <code>arr[right]</code>.</li>
+<li>Rotated array: one half is always sorted. Check whether the target lies in the sorted half. Use <code>nums[m] &gt;= nums[l]</code> (≥ because m can land on l).</li>
+<li>Peak element: if <code>nums[m] &lt; nums[m+1]</code> a peak exists to the right, otherwise in [0, m].</li>
+</ul></div>
+<figure data-anim="bs"><svg viewBox="0 0 560 140" width="560">
+<text x="20" y="22" class="m">feasible(x) over the answer space lo … hi</text>
+<rect class="r" x="20" y="40" width="50" height="38" rx="6"/><text x="45" y="64" text-anchor="middle">✗</text>
+<rect class="r" x="70" y="40" width="50" height="38" rx="6"/><text x="95" y="64" text-anchor="middle">✗</text>
+<rect class="r" x="120" y="40" width="50" height="38" rx="6"/><text x="145" y="64" text-anchor="middle">✗</text>
+<rect class="r" x="170" y="40" width="50" height="38" rx="6"/><text x="195" y="64" text-anchor="middle">✗</text>
+<rect class="g" x="220" y="40" width="50" height="38" rx="6"/><text x="245" y="64" text-anchor="middle">✓</text>
+<rect class="g" x="270" y="40" width="50" height="38" rx="6"/><text x="295" y="64" text-anchor="middle">✓</text>
+<rect class="g" x="320" y="40" width="50" height="38" rx="6"/><text x="345" y="64" text-anchor="middle">✓</text>
+<rect class="g" x="370" y="40" width="50" height="38" rx="6"/><text x="395" y="64" text-anchor="middle">✓</text>
+<line x1="220" y1="32" x2="220" y2="88" style="stroke:var(--accent);stroke-width:2.5"/>
+<text x="195" y="106" text-anchor="middle" style="fill:var(--bad);font-weight:700">right</text>
+<text x="195" y="122" text-anchor="middle" class="m">last invalid</text>
+<text x="250" y="106" text-anchor="middle" style="fill:var(--good);font-weight:700">left</text>
+<text x="262" y="122" text-anchor="middle" class="m">first valid = answer</text>
+<text x="440" y="56" class="m">valid ⇒ r = m − 1</text>
+<text x="440" y="74" class="m">invalid ⇒ l = m + 1</text>
+</svg><figcaption>A monotonic no/yes line. The loop ends with l and r straddling the boundary.</figcaption></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">l, r = lo, hi
+while l &lt;= r:
+    m = (l + r) // 2
+    if feasible(m): r = m - 1
+    else:           l = m + 1
+return l</code></pre></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>I didn't finish split array. <code>feasible(cap)</code> = greedily count the pieces with sum ≤ cap and check <code>pieces &lt;= k</code>. Range = <code>[max(nums), sum(nums)]</code>.</li></ul></div>
+</section>
+
+<section class="card" id="t6"><h2><span class="num">6</span>Stacks / monotonic stack</h2>
+<div class="part when-box"><span class="tag when">When to use</span> next greater/smaller, "how many days until", histogram, matching brackets, collisions.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li><q>Store the <b>unresolved</b> ones (indices). For each new element ask: which previous ones does it resolve?</q> Pop while it resolves them.</li>
+<li>Contribution trick (sum of subarray minimums, histogram): for each i, find the previous and next smaller. Element i is the min of <code>(i-prev) * (next-i)</code> subarrays.</li>
+<li>Circular (Next Greater II): loop 2n with <code>i % n</code>.</li>
+<li>Min stack: store <code>(val, min_so_far)</code> pairs.</li>
+</ul></div>
+<figure data-anim="mono"><svg viewBox="0 0 540 195" width="540">
+<text x="20" y="20" class="m">daily temperatures: new value 75 arrives at i = 5</text>
+<line x1="40" y1="170" x2="200" y2="170" class="ln"/>
+<line x1="40" y1="170" x2="40" y2="45" class="ln"/><line x1="200" y1="170" x2="200" y2="45" class="ln"/>
+<rect class="box" x="50" y="132" width="140" height="32" rx="5"/><text x="120" y="153" text-anchor="middle">76 (i=1)</text>
+<rect class="r" x="50" y="96" width="140" height="32" rx="5"/><text x="120" y="117" text-anchor="middle">72 (i=3)</text>
+<rect class="r" x="50" y="60" width="140" height="32" rx="5"/><text x="120" y="81" text-anchor="middle">69 (i=4)</text>
+<text x="120" y="188" text-anchor="middle" class="m">stack (values decreasing)</text>
+<rect class="g" x="300" y="60" width="100" height="32" rx="5"/><text x="350" y="81" text-anchor="middle">75 (i=5)</text>
+<path class="lnA" d="M298 76 L205 76" marker-end="url(#arA)"/>
+<text x="300" y="118" class="m">75 resolves 69 → ans[4] = 5 − 4</text>
+<text x="300" y="136" class="m">75 resolves 72 → ans[3] = 5 − 3</text>
+<text x="300" y="154" class="m">76 &gt; 75: stop, push 75</text>
+</svg><figcaption>The stack holds unresolved indices; each new element pops everything it answers.</figcaption></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">ans = [0] * n; st = []            # indices, values decreasing
+for i, x in enumerate(a):
+    while st and a[st[-1]] &lt; x:
+        j = st.pop(); ans[j] = i - j
+    st.append(i)</code></pre></div>
+</section>
+
+<section class="card" id="t7"><h2><span class="num">7</span>Intervals</h2>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>Sort by start. If <code>start &lt;= last_end</code>, merge (<code>last_end = max(...)</code>), otherwise append.</li>
+<li>Insert interval: add the small ones before, combine the overlapping ones, then add the big ones after.</li>
+</ul></div>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">intervals.sort()
+res = []
+for s, e in intervals:
+    if res and s &lt;= res[-1][1]: res[-1][1] = max(res[-1][1], e)
+    else: res.append([s, e])</code></pre></div>
+</section>
+
+<section class="card" id="t8"><h2><span class="num">8</span>Linked list</h2>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>Use a dummy head almost always.</li>
+<li>Reverse: draw it (below).</li>
+<li>Palindrome list: find the middle with slow/fast, reverse the second half, compare.</li>
+<li>Copy with random pointer: first pass builds the copies and the map old→new, second pass wires <code>random</code>.</li>
+</ul></div>
+<figure data-anim="ll"><svg viewBox="0 0 520 110" width="520">
+<text x="20" y="18" class="m">one step of reverse</text>
+<rect class="g" x="20" y="40" width="70" height="36" rx="6"/><text x="55" y="63" text-anchor="middle">prev</text>
+<rect class="a" x="170" y="40" width="70" height="36" rx="6"/><text x="205" y="63" text-anchor="middle">cur</text>
+<rect class="box" x="320" y="40" width="70" height="36" rx="6"/><text x="355" y="63" text-anchor="middle">nxt</text>
+<path class="lnA" d="M168 58 L94 58" marker-end="url(#arA)"/><text x="131" y="34" text-anchor="middle" class="m">cur.next = prev</text>
+<path class="lnR" d="M242 58 L316 58"/><text x="279" y="34" text-anchor="middle" class="m">saved first</text>
+<text x="20" y="100" class="m">then prev = cur, cur = nxt</text>
+</svg></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">prev = None
+while cur:
+    nxt = cur.next
+    cur.next = prev
+    prev, cur = cur, nxt
+return prev</code></pre></div>
+</section>
+
+<section class="card" id="t9"><h2><span class="num">9</span>Heaps <span class="tag weak">weak spot</span></h2>
+<div class="part when-box"><span class="tag when">When to use</span> you keep needing the smallest or largest. Top k, k-th largest, merge k lists, running median, Dijkstra.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li><b>K largest:</b> a <i>min</i> heap of size k. Push, and if size &gt; k, pop. The root is the k-th largest. O(n log k).</li>
+<li><b>K smallest:</b> a max heap via negatives (Python only has a min heap).</li>
+<li>Build from a list: <code>heapify</code> is O(n). Pushing one by one is O(n log n).</li>
+<li>Merge k lists: push <code>(val, i, node)</code>. The <code>i</code> breaks ties, because nodes can't be compared. O(N log k).</li>
+<li><b>Median finder:</b> two heaps. Left = max heap (negated) for the lower half, right = min heap for the upper half. Keep the sizes within 1. The median is the top(s).</li>
+</ul></div>
+<figure data-anim="heap"><svg viewBox="0 0 560 210" width="560">
+<text x="170" y="20" text-anchor="middle">lo: max heap (store −x)</text>
+<text x="400" y="20" text-anchor="middle">hi: min heap</text>
+<circle class="a" cx="240" cy="60" r="20"/><text x="240" y="65" text-anchor="middle">5</text>
+<circle class="box" cx="190" cy="120" r="18"/><text x="190" y="125" text-anchor="middle">3</text>
+<circle class="box" cx="260" cy="120" r="18"/><text x="260" y="125" text-anchor="middle">4</text>
+<circle class="box" cx="160" cy="172" r="16"/><text x="160" y="177" text-anchor="middle">1</text>
+<line x1="229" y1="77" x2="199" y2="104" class="ln"/><line x1="245" y1="79" x2="256" y2="102" class="ln"/><line x1="180" y1="135" x2="167" y2="157" class="ln"/>
+<circle class="g" cx="330" cy="60" r="20"/><text x="330" y="65" text-anchor="middle">7</text>
+<circle class="box" cx="310" cy="120" r="18"/><text x="310" y="125" text-anchor="middle">9</text>
+<circle class="box" cx="380" cy="120" r="18"/><text x="380" y="125" text-anchor="middle">8</text>
+<line x1="325" y1="79" x2="314" y2="102" class="ln"/><line x1="342" y1="76" x2="370" y2="104" class="ln"/>
+<line x1="285" y1="35" x2="285" y2="160" class="ln" style="stroke-dasharray:3 4"/>
+<text x="285" y="200" text-anchor="middle" class="m">all of lo ≤ all of hi · sizes differ ≤ 1 · median = roots: (5 + 7) / 2</text>
+</svg><figcaption>Two heaps meet in the middle; the two roots are the middle elements.</figcaption></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">import heapq
+lo, hi = [], []                               # lo stores negatives
+def add(x):
+    heapq.heappush(lo, -x)
+    heapq.heappush(hi, -heapq.heappop(lo))    # move lo's max to hi
+    if len(hi) &gt; len(lo):
+        heapq.heappush(lo, -heapq.heappop(hi))
+def median():
+    return -lo[0] if len(lo) &gt; len(hi) else (-lo[0] + hi[0]) / 2</code></pre></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>TimeMap doesn't need a heap at all, since timestamps arrive increasing. Use list append plus binary search (heappush there isn't even guaranteed to keep the list sorted).</li></ul></div>
+</section>
+
+<section class="card" id="t10"><h2><span class="num">10</span>Trees</h2>
+<div class="part"><span class="tag trick">Core trick</span>
+<p style="margin:.2rem 0">Most answers come from <b>a DFS that returns something from the children</b> and updates a global or nonlocal best. Decide first: <q>WHAT SHOULD THIS RETURN?</q></p><ul>
+<li>Diameter: return the height, and the answer at a node is <code>lh + rh</code>. It may not pass through the root.</li>
+<li>Validate BST: <q>PASS WHAT VALUES EACH TREE IS ALLOWED TO HAVE</q> as <code>(lo, hi)</code> bounds. Checking only the parent is wrong.</li>
+<li>Good nodes: pass the max-so-far down.</li>
+<li>LCA of deepest leaves: return <code>(depth, lca)</code>. If the depths are equal the node is the answer, otherwise take the deeper side.</li>
+<li>Flatten to list: return the <b>tail</b> of each chain.</li>
+<li>Level order: BFS, processing <code>len(q)</code> nodes per level.</li>
+</ul></div>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">best = 0
+def h(node):
+    nonlocal best
+    if not node: return 0          # a value, not a bare return
+    lh, rh = h(node.left), h(node.right)
+    best = max(best, lh + rh)      # answer through this node
+    return 1 + max(lh, rh)         # what the parent needs</code></pre></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>In goodNodes I returned <code>ans</code>, which didn't exist, and <code>return</code> with no value on None (it must be <code>return 0</code>).</li></ul></div>
+</section>
+
+<section class="card" id="t11"><h2><span class="num">11</span>Graphs: BFS / DFS / topo</h2>
+<div class="part when-box"><span class="tag when">When to use</span> grids (islands, flood fill, rotting oranges), dependencies, shortest steps (unweighted). "How do I know I started a new island?" When you hit an unvisited 1, start a DFS from it and count +1.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>BFS: <b>add to seen when enqueueing</b>, not when popping. Multi-source BFS (rotting oranges, 01 matrix): put all the sources in the queue first.</li>
+<li>Border trick (surrounded regions, pacific-atlantic): start from the edges and go inward.</li>
+<li><b>Topo sort / course schedule (Kahn):</b> keep indegrees, queue the nodes with 0, pop and decrement their neighbours. If processed &lt; n, there's a cycle.</li>
+<li>Cycle / safe nodes in DFS: 3 states, 0 unvisited, 1 in progress, 2 safe. Reaching an in-progress node means a cycle.</li>
+<li>Accounts merge: link each email to the first email of its account, then BFS the components.</li>
+</ul></div>
+<figure data-anim="dfs"><svg viewBox="0 0 560 200" width="560">
+<text x="20" y="20" class="m">3-state DFS from A: reaching an in-progress node = back edge = cycle</text>
+<circle class="g" cx="60" cy="80" r="22"/><text x="60" y="85" text-anchor="middle">A</text>
+<circle class="w" cx="170" cy="80" r="22"/><text x="170" y="85" text-anchor="middle">B</text>
+<circle class="w" cx="280" cy="80" r="22"/><text x="280" y="85" text-anchor="middle">C</text>
+<circle class="w" cx="225" cy="160" r="22"/><text x="225" y="165" text-anchor="middle">D</text>
+<circle class="box" cx="380" cy="80" r="22"/><text x="380" y="85" text-anchor="middle">E</text>
+<line x1="83" y1="80" x2="145" y2="80" class="ln" marker-end="url(#ar)"/>
+<line x1="193" y1="80" x2="255" y2="80" class="ln" marker-end="url(#ar)"/>
+<line x1="270" y1="100" x2="238" y2="140" class="ln" marker-end="url(#ar)"/>
+<line x1="212" y1="140" x2="183" y2="102" class="lnR" marker-end="url(#ar)"/>
+<text x="70" y="140" style="fill:var(--bad)" font-size="12">D → B: B is in progress!</text>
+<circle class="box" cx="440" cy="130" r="8"/><text x="455" y="135" class="m">0 unvisited</text>
+<circle class="w" cx="440" cy="155" r="8"/><text x="455" y="160" class="m">1 in progress</text>
+<circle class="g" cx="440" cy="180" r="8"/><text x="455" y="185" class="m">2 safe / done</text>
+</svg><figcaption>Kahn's BFS is the alternative: peel off indegree-0 nodes; leftovers mean a cycle.</figcaption></figure>
+<div class="two">
+<div><span class="tag tpl">Kahn</span>
+<pre><code class="language-python">indeg = [0] * n
+for u, v in edges:
+    g[u].append(v); indeg[v] += 1
+q = deque(i for i in range(n) if indeg[i] == 0)
+done = 0
+while q:
+    u = q.popleft(); done += 1
+    for v in g[u]:
+        indeg[v] -= 1
+        if indeg[v] == 0: q.append(v)
+return done == n</code></pre></div>
+<div><span class="tag tpl">3-state DFS</span>
+<pre><code class="language-python">state = [0] * n
+def dfs(u):          # True = safe
+    if state[u]: return state[u] == 2
+    state[u] = 1     # assignment, not ==
+    for v in g[u]:
+        if not dfs(v): return False
+    state[u] = 2
+    return True</code></pre></div></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>I wrote <code>states[i] == 1</code>, a comparison that does nothing. <code>set(u)</code> on a single item is wrong too: use <code>{u}</code>.</li></ul></div>
+</section>
+
+<section class="card" id="t12"><h2><span class="num">12</span>Weighted shortest paths</h2>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li><b>Dijkstra</b> (network delay, min effort path): a heap of <code>(cost, node)</code>. Pop the smallest and skip it if it's stale or seen. Relax the neighbours. Min effort = the cost is <code>max(e, step)</code> instead of a sum.</li>
+<li><b>K stops</b> (cheapest flights): plain Dijkstra on cost is wrong. Do BFS by level, or Bellman-Ford with k+1 rounds that copy the prev array. The state must include the stops.</li>
+<li><b>Floyd-Warshall</b> for all pairs with a small n: <code>d[i][j] = min(d[i][j], d[i][k] + d[k][j])</code> with k as the outer loop.</li>
+</ul></div>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">dist = {}; pq = [(0, src)]
+while pq:
+    d, u = heapq.heappop(pq)
+    if u in dist: continue          # stale
+    dist[u] = d
+    for v, w in g[u]:
+        if v not in dist: heapq.heappush(pq, (d + w, v))</code></pre></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>In cheapest flights, pruning with <code>seen[child]</code> by cost alone drops paths that are pricier but use fewer stops.</li></ul></div>
+</section>
+
+<section class="card" id="t13"><h2><span class="num">13</span>Union-Find <span class="tag weak">weak spot</span></h2>
+<div class="part when-box"><span class="tag when">When to use</span> "are u and v already connected", redundant edge, number of components, grouping as you go (longest consecutive works too).</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>Redundant connection: <q>keep adding edges. Before adding (u,v) ask: do u and v already reach each other?</q> With BFS it's O(n²), with DSU about O(n log n) or better.</li>
+<li>Path compression: point every node on the path to the root.</li>
+</ul></div>
+<figure data-anim="uf"><svg viewBox="0 0 560 215" width="560">
+<text x="20" y="20" class="m">before find(D): a long chain</text>
+<circle class="a" cx="80" cy="50" r="18"/><text x="80" y="55" text-anchor="middle">A</text>
+<circle class="box" cx="80" cy="105" r="18"/><text x="80" y="110" text-anchor="middle">B</text>
+<circle class="box" cx="80" cy="160" r="18"/><text x="80" y="165" text-anchor="middle">C</text>
+<circle class="w" cx="150" cy="190" r="18"/><text x="150" y="195" text-anchor="middle">D</text>
+<line x1="80" y1="87" x2="80" y2="71" class="ln" marker-end="url(#ar)"/>
+<line x1="80" y1="142" x2="80" y2="126" class="ln" marker-end="url(#ar)"/>
+<line x1="134" y1="181" x2="99" y2="168" class="ln" marker-end="url(#ar)"/>
+<text x="105" y="55" class="m">root (parent[A] = A)</text>
+<path class="lnA" d="M215 115 L275 115" marker-end="url(#arA)"/><text x="245" y="105" text-anchor="middle" class="m">compress</text>
+<text x="300" y="20" class="m">after: everyone points at the root</text>
+<circle class="a" cx="420" cy="60" r="18"/><text x="420" y="65" text-anchor="middle">A</text>
+<circle class="box" cx="340" cy="150" r="18"/><text x="340" y="155" text-anchor="middle">B</text>
+<circle class="box" cx="420" cy="150" r="18"/><text x="420" y="155" text-anchor="middle">C</text>
+<circle class="w" cx="500" cy="150" r="18"/><text x="500" y="155" text-anchor="middle">D</text>
+<line x1="352" y1="136" x2="406" y2="74" class="ln" marker-end="url(#ar)"/>
+<line x1="420" y1="132" x2="420" y2="81" class="ln" marker-end="url(#ar)"/>
+<line x1="488" y1="136" x2="434" y2="74" class="ln" marker-end="url(#ar)"/>
+<text x="420" y="200" text-anchor="middle" class="m">union(a, b): parent[find(b)] = find(a). Link ROOTS.</text>
+</svg><figcaption>Path compression flattens the tree so later finds are almost O(1).</figcaption></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">parent = list(range(n))
+def find(x):
+    while x != parent[x]:
+        parent[x] = parent[parent[x]]   # compression
+        x = parent[x]
+    return x
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra == rb: return False          # already connected -> cycle
+    parent[rb] = ra; return True</code></pre></div>
+<div class="part pit-box"><span class="tag pit">My pitfalls</span><ul>
+<li>I wrote <code>parents[large] = find(small)</code>, which overwrites the node's own link instead of linking the <b>roots</b>. Always <code>parent[find(a)] = find(b)</code>.</li>
+<li>To count group sizes, count by <code>find(x)</code>, not <code>parents[x]</code> (parents can be stale), and best starts at 1 if nums is non-empty.</li></ul></div>
+</section>
+
+<section class="card" id="t14"><h2><span class="num">14</span>Tries <span class="tag weak">weak spot</span></h2>
+<div class="part when-box"><span class="tag when">When to use</span> prefix queries, many words against one dictionary, wildcard search, "longest word built one char at a time".</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>A node is <code>children = {}</code> plus <code>is_end</code>. Insert, search and startsWith are the same walk. search returns <code>is_end</code>, startsWith returns True.</li>
+<li>Wildcard <code>.</code> (add &amp; search words): DFS over all children at that position.</li>
+</ul></div>
+<figure data-anim="trie"><svg viewBox="0 0 520 260" width="520">
+<text x="20" y="20" class="m">words: cat, car, cart, dog</text>
+<circle class="box" cx="240" cy="40" r="18"/><text x="240" y="44" text-anchor="middle" class="m">root</text>
+<circle class="box" cx="170" cy="90" r="16"/><text x="170" y="95" text-anchor="middle">c</text>
+<circle class="box" cx="320" cy="90" r="16"/><text x="320" y="95" text-anchor="middle">d</text>
+<circle class="box" cx="170" cy="140" r="16"/><text x="170" y="145" text-anchor="middle">a</text>
+<circle class="box" cx="320" cy="140" r="16"/><text x="320" y="145" text-anchor="middle">o</text>
+<circle class="g" cx="120" cy="190" r="16"/><text x="120" y="195" text-anchor="middle">t</text>
+<circle class="g" cx="220" cy="190" r="16"/><text x="220" y="195" text-anchor="middle">r</text>
+<circle class="g" cx="320" cy="190" r="16"/><text x="320" y="195" text-anchor="middle">g</text>
+<circle class="g" cx="220" cy="236" r="16"/><text x="220" y="241" text-anchor="middle">t</text>
+<line x1="227" y1="53" x2="181" y2="78" class="ln"/><line x1="253" y1="53" x2="309" y2="78" class="ln"/>
+<line x1="170" y1="106" x2="170" y2="124" class="ln"/><line x1="320" y1="106" x2="320" y2="124" class="ln"/>
+<line x1="160" y1="153" x2="130" y2="176" class="ln"/><line x1="180" y1="153" x2="210" y2="176" class="ln"/>
+<line x1="320" y1="156" x2="320" y2="174" class="ln"/><line x1="220" y1="206" x2="220" y2="220" class="ln"/>
+<circle class="g" cx="400" cy="60" r="8"/><text x="415" y="65" class="m">is_end = True</text>
+<text x="360" y="150" class="m">search("ca") → False</text>
+<text x="360" y="168" class="m">(node exists, not is_end)</text>
+<text x="360" y="192" class="m">startsWith("ca") → True</text>
+<text x="250" y="200" class="m">car</text><text x="250" y="244" class="m">cart</text>
+</svg></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">class Node:
+    def __init__(s): s.children = {}; s.is_end = False
+
+def insert(w):
+    cur = root
+    for ch in w:
+        cur = cur.children.setdefault(ch, Node())
+    cur.is_end = True</code></pre></div>
+</section>
+
+<section class="card" id="t15"><h2><span class="num">15</span>Backtracking</h2>
+<div class="part when-box"><span class="tag when">When to use</span> <q>AM I BUILDING THE SOLUTION STEP BY STEP AND DO THE CHOICES I MAKE NOW AFFECT WHAT CHOICES REMAIN?</q> All subsets, permutations, combinations, word search.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>Handle the base cases. For each choice: make the choice, explore, undo.</li>
+<li>Subsets: at every index, include it or skip it.</li>
+<li>Combination sum: pass a start index <code>j</code> and pick only candidates at or after it, otherwise you get duplicates. <q>After choosing 3 you can't choose 2 any more. That's already handled in the 2 case.</q></li>
+<li>Duplicates in the input (Subsets II, Comb Sum II): sort, and on the skip branch skip all equal values.</li>
+<li>Parentheses: open if <code>open &lt; n</code>, close only if <code>close &lt; open</code>.</li>
+</ul></div>
+<figure data-anim="sub"><svg viewBox="0 0 540 170" width="540">
+<text x="20" y="18" class="m">subsets of [1, 2]: include / skip at each index</text>
+<rect class="box" x="240" y="28" width="50" height="26" rx="6"/><text x="265" y="46" text-anchor="middle">[]</text>
+<rect class="a" x="130" y="78" width="50" height="26" rx="6"/><text x="155" y="96" text-anchor="middle">[1]</text>
+<rect class="box" x="350" y="78" width="50" height="26" rx="6"/><text x="375" y="96" text-anchor="middle">[]</text>
+<rect class="g" x="60" y="128" width="60" height="26" rx="6"/><text x="90" y="146" text-anchor="middle">[1,2]</text>
+<rect class="g" x="190" y="128" width="50" height="26" rx="6"/><text x="215" y="146" text-anchor="middle">[1]</text>
+<rect class="g" x="300" y="128" width="50" height="26" rx="6"/><text x="325" y="146" text-anchor="middle">[2]</text>
+<rect class="g" x="410" y="128" width="50" height="26" rx="6"/><text x="435" y="146" text-anchor="middle">[]</text>
+<line x1="255" y1="54" x2="165" y2="78" class="ln"/><line x1="275" y1="54" x2="365" y2="78" class="ln"/>
+<line x1="145" y1="104" x2="95" y2="128" class="ln"/><line x1="165" y1="104" x2="210" y2="128" class="ln"/>
+<line x1="365" y1="104" x2="330" y2="128" class="ln"/><line x1="385" y1="104" x2="430" y2="128" class="ln"/>
+<text x="195" y="66" class="m">+1</text><text x="325" y="66" class="m">skip</text>
+<text x="100" y="118" class="m">+2</text><text x="195" y="118" class="m">skip</text>
+<text x="325" y="118" class="m">+2</text><text x="415" y="118" class="m">skip</text>
+<text x="270" y="166" text-anchor="middle" class="m">leaves = answers</text>
+</svg></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">def dfs(i):
+    if i == len(nums): res.append(sub[:]); return
+    sub.append(nums[i]); dfs(i + 1)   # choose
+    sub.pop();           dfs(i + 1)   # undo, skip</code></pre></div>
+</section>
+
+<section class="card" id="t16"><h2><span class="num">16</span>Dynamic programming</h2>
+<div class="part when-box"><span class="tag when">Ask first</span> <q>HOW DO I DEFINE MY STATE AND WHICH SMALLER STATES CAN PRODUCE ITS ANSWER?</q></div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>Very often the state is "the best answer <b>ending at i</b>" (Kadane, max product: track both max and min) or "starting at i / from i to the end" (house robber, decode ways, LIS).</li>
+<li>Greedy vs DP: <q>a local optimal choice might lead us on a path that is not globally optimal. Points you choose now affect future points, so no greedy</q> (cherry pickup).</li>
+<li>Go <b>backwards</b> when the requirement depends on the future: dungeon game (health needed <i>before entering</i> a cell), cherry pickup (from the last row).</li>
+<li>2D strings (LCS, edit distance, interleaving, min ASCII delete): <code>dp(i, j)</code> on suffixes <code>s1[i:], s2[j:]</code>. If the chars match, take <code>dp(i+1, j+1)</code>. Otherwise combine the options. Write the base cases for an empty side.</li>
+<li>Edit distance options: replace = <code>1 + dp(i+1, j+1)</code>, delete = <code>1 + dp(i+1, j)</code>, insert = <code>1 + dp(i, j+1)</code>.</li>
+<li>Grid: treat (i, j) as the <b>bottom-right corner</b> (maximal square = 1 + min of the three neighbours).</li>
+<li>Coin change / perfect squares: <code>dp[a] = min(dp[a-c] + 1)</code>, starting from <code>inf</code>.</li>
+<li>Word break: <q>it matters where we split the first word</q>. <code>dp[i]</code> is true if some word ends exactly at i and dp at its start is true.</li>
+<li>Palindromes: expand around the center (odd and even), or <code>dp[i][j]</code> on intervals.</li>
+<li>Memo top-down first (cleaner to think about), then convert if needed.</li>
+</ul></div>
+<figure data-anim="ed"><svg viewBox="0 0 560 250" width="560">
+<text x="20" y="18" class="m">edit distance on suffixes ("hor" → "ros"): each cell needs right, down, diagonal</text>
+<g transform="translate(40,30)">
+<text x="60" y="16" text-anchor="middle">r</text><text x="110" y="16" text-anchor="middle">o</text><text x="160" y="16" text-anchor="middle">s</text><text x="210" y="16" text-anchor="middle" class="m">∅</text>
+<text x="15" y="50" text-anchor="middle">h</text><text x="15" y="100" text-anchor="middle">o</text><text x="15" y="150" text-anchor="middle">r</text><text x="15" y="200" text-anchor="middle" class="m">∅</text>
+<rect class="box" x="35" y="25" width="50" height="40"/><rect class="box" x="85" y="25" width="50" height="40"/><rect class="box" x="135" y="25" width="50" height="40"/><rect class="g" x="185" y="25" width="50" height="40"/>
+<rect class="box" x="35" y="75" width="50" height="40"/><rect class="a" x="85" y="75" width="50" height="40"/><rect class="w" x="135" y="75" width="50" height="40"/><rect class="g" x="185" y="75" width="50" height="40"/>
+<rect class="box" x="35" y="125" width="50" height="40"/><rect class="w" x="85" y="125" width="50" height="40"/><rect class="w" x="135" y="125" width="50" height="40"/><rect class="g" x="185" y="125" width="50" height="40"/>
+<rect class="g" x="35" y="175" width="50" height="40"/><rect class="g" x="85" y="175" width="50" height="40"/><rect class="g" x="135" y="175" width="50" height="40"/><rect class="g" x="185" y="175" width="50" height="40"/>
+<text x="210" y="50" text-anchor="middle">3</text><text x="210" y="100" text-anchor="middle">2</text><text x="210" y="150" text-anchor="middle">1</text>
+<text x="60" y="200" text-anchor="middle">3</text><text x="110" y="200" text-anchor="middle">2</text><text x="160" y="200" text-anchor="middle">1</text><text x="210" y="200" text-anchor="middle">0</text>
+<text x="110" y="100" text-anchor="middle">i,j</text>
+<path class="lnA" d="M133 95 L152 95" marker-start="url(#arA)"/>
+<path class="lnA" d="M110 113 L110 132" marker-start="url(#arA)"/>
+<path class="lnA" d="M128 110 L145 132" marker-start="url(#arA)"/>
+</g>
+<text x="300" y="70">fill order: bottom-right → top-left</text>
+<text x="300" y="96" class="m">→ dp(i, j+1): insert</text>
+<text x="300" y="116" class="m">↓ dp(i+1, j): delete</text>
+<text x="300" y="136" class="m">↘ dp(i+1, j+1): replace / match</text>
+<text x="300" y="166" class="m">green = base cases (one side empty)</text>
+<text x="300" y="186" class="m">answer = dp[0][0]</text>
+</svg></figure>
+<div class="part"><span class="tag tpl">Template (memo)</span>
+<pre><code class="language-python">from functools import cache
+@cache
+def dp(i, j):
+    if i == len(a): return len(b) - j
+    if j == len(b): return len(a) - i
+    if a[i] == b[j]: return dp(i + 1, j + 1)
+    return 1 + min(dp(i + 1, j + 1), dp(i + 1, j), dp(i, j + 1))</code></pre></div>
+<div class="part pit-box"><span class="tag pit">Not done yet: LIS in n log n</span>
+<p style="margin:.3rem 0 0">Keep <code>tails</code>, where <code>tails[k]</code> = the smallest tail of an increasing subsequence of length k+1. For each x, <code>bisect_left(tails, x)</code>: replace at that index, or append. Answer = <code>len(tails)</code>.</p></div>
+<figure data-anim="lis"><svg viewBox="0 0 560 180" width="560">
+<text x="20" y="18" class="m">nums = 10, 9, 2, 5, 3, 7, 101, 18  →  tails after some steps</text>
+<g transform="translate(30,35)">
+<text x="0" y="22" class="m">x = 2</text>
+<rect class="g" x="50" y="4" width="44" height="26" rx="5"/><text x="72" y="22" text-anchor="middle">2</text><text x="110" y="22" class="m">replaced 10, then 9</text>
+<text x="0" y="58" class="m">x = 5</text>
+<rect class="box" x="50" y="40" width="44" height="26" rx="5"/><text x="72" y="58" text-anchor="middle">2</text>
+<rect class="g" x="100" y="40" width="44" height="26" rx="5"/><text x="122" y="58" text-anchor="middle">5</text><text x="160" y="58" class="m">bigger than all → append</text>
+<text x="0" y="94" class="m">x = 3</text>
+<rect class="box" x="50" y="76" width="44" height="26" rx="5"/><text x="72" y="94" text-anchor="middle">2</text>
+<rect class="w" x="100" y="76" width="44" height="26" rx="5"/><text x="122" y="94" text-anchor="middle">3</text><text x="160" y="94" class="m">replace 5 (smaller tail = more room later)</text>
+<text x="0" y="130" class="m">end</text>
+<rect class="box" x="50" y="112" width="44" height="26" rx="5"/><text x="72" y="130" text-anchor="middle">2</text>
+<rect class="box" x="100" y="112" width="44" height="26" rx="5"/><text x="122" y="130" text-anchor="middle">3</text>
+<rect class="box" x="150" y="112" width="44" height="26" rx="5"/><text x="172" y="130" text-anchor="middle">7</text>
+<rect class="box" x="200" y="112" width="44" height="26" rx="5"/><text x="222" y="130" text-anchor="middle">18</text>
+<text x="260" y="130" class="m">len = 4 (tails itself is not the LIS)</text>
+</g></svg></figure>
+<pre><code class="language-python">from bisect import bisect_left
+tails = []
+for x in nums:
+    i = bisect_left(tails, x)
+    if i == len(tails): tails.append(x)
+    else: tails[i] = x
+return len(tails)</code></pre>
+</section>
+
+<section class="card" id="t17"><h2><span class="num">17</span>Greedy</h2>
+<ul>
+<li>Jump game: track the farthest reach. Jump Game II: count the BFS "levels" of reach.</li>
+<li>Gas station: if the tank goes negative, restart from the next index. If total gas ≥ total cost, an answer exists.</li>
+<li>Partition labels: record the last index of each char, and cut when i == the current max last.</li>
+<li>Boats / bag of tokens: sort, then two pointers. Use the cheapest for gain and the biggest for spending.</li>
+<li>Candy: one pass left→right, one pass right→left, take the max.</li>
+</ul></section>
+
+<section class="card" id="t18"><h2><span class="num">18</span>Design questions <span class="tag weak">weak spot</span></h2>
+<div class="part"><span class="tag trick">Approach</span><ul>
+<li>Pick the data structure for each operation's complexity, then state the complexity of each op.</li>
+</ul></div>
+<table>
+<tr><th>Problem</th><th>Structure</th></tr>
+<tr><td>LRU cache</td><td>dict + doubly linked list, or <code>OrderedDict</code> with <code>move_to_end</code> and <code>popitem(last=False)</code></td></tr>
+<tr><td>Randomized set</td><td>dict + list, swap-remove (see §1)</td></tr>
+<tr><td>Median finder</td><td>two heaps (see §9)</td></tr>
+<tr><td>TimeMap</td><td>dict of lists + binary search</td></tr>
+<tr><td>Min stack</td><td><code>(val, min)</code> pairs</td></tr>
+<tr><td>Trie</td><td>nested dicts (see §14)</td></tr>
+</table>
+<div class="part"><span class="tag tpl">LRU with OrderedDict</span>
+<pre><code class="language-python">from collections import OrderedDict
+class LRU:
+    def __init__(s, cap): s.cap, s.d = cap, OrderedDict()
+    def get(s, k):
+        if k not in s.d: return -1
+        s.d.move_to_end(k); return s.d[k]
+    def put(s, k, v):
+        s.d[k] = v; s.d.move_to_end(k)
+        if len(s.d) &gt; s.cap: s.d.popitem(last=False)</code></pre></div>
+</section>
+
+<section class="card" id="t19"><h2><span class="num">19</span>Bits &amp; math (quick)</h2>
+<ul>
+<li><code>a ^ a = 0</code>, <code>a ^ 0 = a</code>, so XOR everything for single number / missing number.</li>
+<li><code>n &amp; (n-1)</code> drops the lowest set bit. Counting bits: <code>dp[i] = dp[i &gt;&gt; 1] + (i &amp; 1)</code>.</li>
+<li>Python ints are unbounded, so mask with <code>0xFFFFFFFF</code> for 32-bit tricks. <code>~x = -(x+1)</code>.</li>
+<li>Pow: fast exponentiation (halve n). Trailing zeros of n!: count the powers of 5.</li>
+<li>Sieve: for each prime i, mark from <code>i*i</code> in steps of i. Mine had a leftover while-loop doing it twice.</li>
+</ul>
+<pre><code class="language-python">p = [1] * n; p[0] = p[1] = 0
+for i in range(2, int(n ** 0.5) + 1):
+    if p[i]:
+        p[i*i::i] = [0] * len(range(i*i, n, i))</code></pre>
+</section>
+
+<section class="card" id="t20"><h2><span class="num">20</span>Python gotchas</h2>
+<ul>
+<li><code>heapq</code> is a min heap only. For a max heap, negate.</li>
+<li><code>deque.popleft()</code> is O(1). <code>list.pop(0)</code> is O(n).</li>
+<li><code>[[0]*n for _ in range(m)]</code>, never <code>[[0]*n]*m</code>.</li>
+<li><code>res.append(sub[:])</code>: copy before you append in backtracking.</li>
+<li><code>not stack or stack.pop() != x</code>: short-circuit, so pop only runs if the stack is non-empty.</li>
+<li>Pandas: use <code>.iloc[k]</code> for position. <code>[k]</code> is a label, which is wrong after a sort.</li>
+</ul></section>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>if(window.hljs){document.querySelectorAll('pre code').forEach(function(b){hljs.highlightElement(b)})}</script>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* drawing helpers: keyed groups move via CSS transform transitions */
+function T(x,y,s,c,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(c?' class="'+c+'"':'')+'>'+s+'</text>'}
+function TS(x,y,s,st,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="'+st+'">'+s+'</text>'}
+function KT(k,x,y,s,c,a){return '<g data-k="'+k+'" style="transform:translate('+x+'px,'+y+'px)">'+T(0,0,s,c,a)+'</g>'}
+function B(k,x,y,w,h,c,label,lc,st){return '<g data-k="'+k+'" style="transform:translate('+x+'px,'+y+'px)"><rect class="'+c+'" width="'+w+'" height="'+h+'" rx="6"'+(st?' style="'+st+'"':'')+'/><text x="'+(w/2)+'" y="'+(h/2+5)+'" text-anchor="middle"'+(lc?' class="'+lc+'"':'')+'>'+label+'</text></g>'}
+function C(k,x,y,r,c,label,lc){return '<g data-k="'+k+'" style="transform:translate('+x+'px,'+y+'px)"><circle class="'+c+'" r="'+r+'"/><text y="5" text-anchor="middle"'+(lc?' class="'+lc+'"':'')+'>'+label+'</text></g>'}
+function PTR(k,x,y,label,color){return '<g data-k="'+k+'" style="transform:translate('+x+'px,'+y+'px)"><text text-anchor="middle" style="fill:var(--'+color+');font-weight:700">'+label+'</text></g>'}
+function L(x1,y1,x2,y2,c,arrow){c=c||'ln';return '<line data-k="L'+[x1,y1,x2,y2,c,arrow||''].join(',')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+c+'"'+(arrow?' marker-end="url(#'+arrow+')"':'')+'/>'}
+function E(a,b,r1,r2,c,arrow){var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy)||1;
+  return L(Math.round(a[0]+dx/d*r1),Math.round(a[1]+dy/d*r1),Math.round(b[0]-dx/d*(r2+2)),Math.round(b[1]-dy/d*(r2+2)),c,arrow)}
+
+var A={};
+
+/* 1. randomized set remove */
+A.rset=function(){
+  var X=function(i){return 40+i*80},F=[];
+  function fr(cap,slots,idx,extra){var s=T(20,20,'remove(20)','m','start');
+    for(var i=0;i<4;i++)s+=T(X(i)+30,108,i,'m');
+    slots.forEach(function(o){s+=B('v'+o.v,X(o.i),o.y||50,60,36,o.c,o.v,'',o.st)});
+    s+=KT('idx',20,140,'idx = {'+idx+'}','m','start')+(extra||'');F.push({cap:cap,svg:s})}
+  var base=function(c2,c4){return [{v:10,i:0,c:'box'},{v:20,i:1,c:c2},{v:30,i:2,c:'box'},{v:40,i:3,c:c4}]};
+  fr('Start: lst holds the values, idx maps value → position.',base('box','box'),'10:0, 20:1, 30:2, 40:3');
+  fr('remove(20): look up its slot. i = idx[20] = 1.',base('r','box'),'10:0, <tspan style="fill:var(--bad)">20:1</tspan>, 30:2, 40:3');
+  fr('Grab the LAST element: 40. Deleting from the middle would be O(n).',base('r','g'),'10:0, 20:1, 30:2, 40:3');
+  fr('Copy last into the hole: lst[1] = 40.',[{v:10,i:0,c:'box'},{v:20,i:1,y:-6,c:'r',st:'opacity:.25'},{v:30,i:2,c:'box'},{v:40,i:1,c:'g'},{v:'ghost',i:3,c:'box',st:'stroke-dasharray:4 3;opacity:.6'}],'10:0, 20:1, 30:2, 40:3',L(X(3)+30,46,X(1)+34,46,'lnA','arA'));
+  fr('Fix the moved element\'s index: idx[40] = 1.',[{v:10,i:0,c:'box'},{v:30,i:2,c:'box'},{v:40,i:1,c:'g'},{v:'ghost',i:3,c:'box',st:'stroke-dasharray:4 3;opacity:.6'}],'10:0, 20:1, 30:2, <tspan style="fill:var(--good)">40:1</tspan>');
+  fr('lst.pop() and del idx[20]. Every step was O(1).',[{v:10,i:0,c:'box'},{v:40,i:1,c:'g'},{v:30,i:2,c:'box'}],'10:0, 30:2, 40:1');
+  return F};
+
+/* 2. trapping rain water */
+A.trap=function(){
+  var h=[3,0,2,0,4,1,0,3,2,5],n=h.length,U=22,Y=160,X=function(i){return 40+i*42},F=[];
+  var w=h.map(function(){return 0}),l=0,r=n-1,lm=0,rm=0,tot=0;
+  function fr(cap,mv){var s=T(20,22,'leftMax = '+lm+'   rightMax = '+rm+'   water = '+tot,'','start')+L(30,Y,470,Y);
+    for(var i=0;i<n;i++){s+='<rect data-k="b'+i+'" class="'+(i===l||i===r?'a':'box')+'" x="'+X(i)+'" y="'+(Y-h[i]*U)+'" width="34" height="'+(h[i]*U)+'"/>';
+      s+='<rect data-k="w'+i+'" class="g" x="'+X(i)+'" y="'+(Y-(h[i]+w[i])*U)+'" width="34" height="'+(w[i]*U)+'" style="opacity:'+(w[i]?.85:0)+'"/>'}
+    s+=PTR('L',X(Math.min(l,n-1))+17,Y+20,'L','accent')+PTR('R',X(r)+17,Y+36,'R','warn');F.push({cap:cap,svg:s})}
+  fr('L and R start at the ends. Track the best wall seen from each side.');
+  while(l<r){lm=Math.max(lm,h[l]);rm=Math.max(rm,h[r]);var c;
+    if(lm<rm){w[l]=lm-h[l];tot+=w[l];c='leftMax '+lm+' < rightMax '+rm+' → left is the bottleneck: water['+l+'] = '+lm+' − '+h[l]+' = '+w[l]+'. Move L.';l++}
+    else{w[r]=rm-h[r];tot+=w[r];c='rightMax '+rm+' ≤ leftMax '+lm+' → right decides: water['+r+'] = '+rm+' − '+h[r]+' = '+w[r]+'. Move R.';r--}
+    fr(c)}
+  fr('L meets R. Total trapped = '+tot+'.');
+  return F};
+
+/* 3. sliding window */
+A.win=function(){
+  var str='abcadecfg',X=function(i){return 20+i*48},F=[],l=0,best=0,seen={};
+  function fr(cap,r,bad){var s=T(20,22,'longest substring without repeats   best = '+best,'m','start');
+    for(var i=0;i<str.length;i++)s+=B('c'+i,X(i),40,44,40,i===r&&bad?'w':(i>=l&&i<=r?'g':'box'),str[i]);
+    if(r>=l)s+='<g data-k="win" style="transform:translate('+(X(l)-3)+'px,35px)"><rect width="'+(X(r)-X(l)+50)+'" height="50" rx="9" fill="none" style="stroke:var(--accent);stroke-width:2.5;width:'+(X(r)-X(l)+50)+'px"/></g>';
+    s+=PTR('l',X(l)+22,105,'l','accent')+PTR('r',X(Math.max(r,0))+22,122,'r','warn');F.push({cap:cap,svg:s})}
+  fr('Empty window. r will walk right one step at a time.',-1);
+  for(var r=0;r<str.length;r++){var ch=str[r];
+    if(seen[ch]){fr("Add s[r] = '"+ch+"': it already appears in the window → invalid.",r,true);
+      while(str[l]!==ch){delete seen[str[l]];l++;fr("Shrink: drop s[l-1], l moves right. Still has a '"+ch+"'.",r,true)}
+      l++;fr("Dropped the old '"+ch+"'. Window is valid again.",r)}
+    else{seen[ch]=1;best=Math.max(best,r-l+1);fr("Add s[r] = '"+ch+"'. Valid → expand. len = "+(r-l+1)+", best = "+best+'.',r)}}
+  fr('Done. Right always grew; left only moved to repair validity. Answer = '+best+'.',str.length-1);
+  return F};
+
+/* 4. binary search on answer */
+A.bs=function(){
+  var n=8,ok=4,X=function(i){return 20+i*52},F=[],known={},l=0,r=n-1;
+  function fr(cap,m){var s=T(20,22,'feasible(x) for x = 1 … 8 (unknown until tested)','m','start');
+    for(var i=0;i<n;i++){var c=i in known?(known[i]?'g':'r'):'box';s+=B('c'+i,X(i),40,48,38,c,i in known?(known[i]?'✓':'✗'):(i+1),i in known?'':'m')}
+    if(m!=null)s+=PTR('m',X(m)+24,32,'m','purple');
+    s+=PTR('l',X(Math.min(l,n-1))+24,100,'l','good')+PTR('r',X(Math.max(r,0))+24,118,'r','bad');
+    s+=T(450,56,'valid ⇒ r = m − 1','m','start')+T(450,74,'invalid ⇒ l = m + 1','m','start');F.push({cap:cap,svg:s})}
+  fr('l = 1, r = 8. The answer line is ✗✗…✗✓✓…✓; we hunt the first ✓.');
+  while(l<=r){var m=(l+r)>>1;fr('m = (l + r) // 2 → test x = '+(m+1)+'.',m);known[m]=m>=ok;
+    if(known[m]){fr('x = '+(m+1)+' works → maybe smaller works too: r = m − 1.',m);r=m-1}
+    else{fr('x = '+(m+1)+' fails → answer is to the right: l = m + 1.',m);l=m+1}
+    fr('Now l = '+(l+1)+', r = '+(r+1)+'.')}
+  fr('l > r: stop. l = '+(l+1)+' is the first valid (answer), r = '+(r+1)+' the last invalid.');
+  return F};
+
+/* 5. monotonic stack */
+A.mono=function(){
+  var t=[73,74,75,71,69,72,76,73],n=t.length,X=function(i){return 230+i*38},F=[],st=[],ans=t.map(function(){return 0});
+  function fr(cap,cur,pop){var s=T(20,20,'daily temperatures (stack holds unresolved indices)','m','start');
+    for(var i=0;i<n;i++){s+=B('a'+i,X(i),40,34,28,i===cur?'g':'box',t[i]);s+=KT('n'+i,X(i)+17,92,ans[i],ans[i]?'':'m');s+=T(X(i)+17,82,'','m')}
+    s+=T(222,92,'ans','m','end')+T(222,60,'t','m','end');
+    s+=L(30,180,190,180)+L(30,180,30,70)+L(190,180,190,70)+T(110,196,'stack','m');
+    st.forEach(function(j,k){s+=B('s'+j,40,150-k*28,140,26,j===pop?'r':'box',t[j]+' (i='+j+')')});
+    F.push({cap:cap,svg:s})}
+  fr('Walk left to right. Stack stays decreasing.');
+  for(var i=0;i<n;i++){
+    while(st.length&&t[st[st.length-1]]<t[i]){var j=st[st.length-1];fr(t[i]+' > '+t[j]+' on top → '+t[i]+' answers day '+j+'.',i,j);ans[j]=i-j;st.pop();fr('Pop '+j+': ans['+j+'] = '+i+' − '+j+' = '+(i-j)+'.',i)}
+    st.push(i);fr(st.length>1?'Top '+t[st[st.length-2]]+' ≥ '+t[i]+': stop, push i = '+i+'.':'Stack empty: push i = '+i+'.',i)}
+  fr('Leftovers never saw a warmer day → ans stays 0.');
+  return F};
+
+/* 6. linked list reverse */
+A.ll=function(){
+  var n=4,X=function(i){return 60+i*100},F=[],nx=[1,2,3,-1],prev=-1,cur=0,nxt=null;
+  var pos=function(i){return i===-1?20:(i===n?X(n)+10:X(i)+35)};
+  function fr(cap,hot){var s=T(20,18,'reverse 1 → 2 → 3 → 4','m','start')+T(20,66,'∅','m','start')+T(X(n)+10,66,'∅','m');
+    for(var i=0;i<n;i++){s+=B('n'+i,X(i),44,70,34,i===cur?'a':(i===prev?'g':'box'),i+1);
+      var to=nx[i];var y=to>i||to===-1&&i===n-1&&hot!=='flipLast'?56:66;
+      if(to===-1&&i===n-1)s+=L(X(i)+72,61,X(n)-2,61,hot===i?'lnA':'ln','ar');
+      else if(to===-1)s+=L(X(i)-2,61,30,61,hot===i?'lnA':'ln','ar');
+      else if(to>i)s+=L(X(i)+72,61,X(to)-4,61,hot===i?'lnA':'ln','ar');
+      else s+=L(X(i)-2,61,X(to)+74,61,hot===i?'lnA':'ln','arA')}
+    s+=PTR('prev',pos(prev),104,'prev','good')+PTR('cur',cur>=n?X(n)+10:X(cur)+35,120,'cur','accent');
+    if(nxt!==null)s+=PTR('nxt',nxt>=n?X(n)+10:X(nxt)+35,136,'nxt','warn');F.push({cap:cap,svg:s})}
+  fr('prev = None, cur = head.');
+  while(cur<n){nxt=cur+1;fr('nxt = cur.next: save the rest of the list first.');
+    nx[cur]=prev;fr('cur.next = prev: flip the arrow.',cur);
+    prev=cur;cur=nxt;fr('prev = cur, cur = nxt: step forward.');}
+  nxt=null;fr('cur is None → return prev (node 4 is the new head).');
+  return F};
+
+/* 7. two heaps median */
+A.heap=function(){
+  var s0=[5,2,8,1,7,3],F=[],lo=[],hi=[],inc=null;
+  function med(){return lo.length>hi.length?lo[0]:((lo[0]+hi[0])/2)}
+  function fr(cap){var s=T(170,20,'lo: max heap (store −x)')+T(400,20,'hi: min heap');
+    s+=L(285,30,285,175,'ln');
+    lo.slice().sort(function(a,b){return b-a}).forEach(function(v,k){s+=B('v'+v,140,34+k*28,60,24,k?'box':'a',v)});
+    hi.slice().sort(function(a,b){return a-b}).forEach(function(v,k){s+=B('v'+v,370,34+k*28,60,24,k?'box':'g',v)});
+    if(inc!=null)s+=B('v'+inc,255,180,60,24,'w',inc);
+    s+=T(285,206,lo.length?'sizes '+lo.length+' / '+hi.length+' · median = '+med():'stream: '+s0.join(', '),'m');
+    F.push({cap:cap,svg:s})}
+  lo.sort();
+  fr('Empty heaps. Rule: push to lo, pass lo\'s max to hi, rebalance.');
+  s0.forEach(function(x){inc=x;fr('addNum('+x+')');inc=null;lo.push(x);lo.sort(function(a,b){return b-a});fr('Push '+x+' into lo.');
+    var m=lo.shift();hi.push(m);hi.sort(function(a,b){return a-b});fr('Move lo\'s max ('+m+') to hi → every lo ≤ every hi.');
+    if(hi.length>lo.length){var k=hi.shift();lo.push(k);lo.sort(function(a,b){return b-a});fr('hi got bigger → move its min ('+k+') back. Median = '+med()+'.')}
+    else fr('Sizes balanced. Median = '+med()+'.')});
+  return F};
+
+/* 8. 3-state DFS */
+A.dfs=function(){
+  var P={A:[60,80],B:[170,80],C:[280,80],D:[225,160],E:[380,80]},ed=[['A','B'],['B','C'],['C','D'],['D','B']],F=[],st={A:0,B:0,C:0,D:0,E:0};
+  var cl=['box','w','g'];
+  function fr(cap,he,bad){var s=T(20,20,'3-state DFS: reaching an in-progress node = back edge = cycle','m','start');
+    ed.forEach(function(e,i){s+=E(P[e[0]],P[e[1]],22,22,i===he?(bad?'lnR':'lnA'):'ln',i===he&&!bad?'arA':'ar')});
+    for(var k in P)s+=C('n'+k,P[k][0],P[k][1],22,cl[st[k]],k);
+    s+='<circle class="box" cx="440" cy="130" r="8"/>'+T(455,135,'0 unvisited','m','start')+'<circle class="w" cx="440" cy="155" r="8"/>'+T(455,160,'1 in progress','m','start')+'<circle class="g" cx="440" cy="180" r="8"/>'+T(455,185,'2 safe / done','m','start');
+    F.push({cap:cap,svg:s})}
+  fr('All nodes 0 (unvisited). Start dfs(A).');
+  st.A=1;fr('A → state 1: in progress (on the current path).');
+  fr('Follow A → B.',0);st.B=1;fr('B → state 1.',0);
+  fr('Follow B → C.',1);st.C=1;fr('C → state 1.',1);
+  fr('Follow C → D.',2);st.D=1;fr('D → state 1.',2);
+  fr('D → B, but B is state 1 (still on the path): back edge → CYCLE.',3,true);
+  st={A:0,B:0,C:0,D:0,E:2};ed=[['A','B'],['B','C'],['C','D']];
+  st.D=2;st.C=2;st.B=2;st.A=2;fr('Without D → B: each node finishes → state 2 (safe). Push to order on exit.');
+  return F};
+
+/* 9. union-find path compression */
+A.uf=function(){
+  var P={A:[280,50],B:[280,105],C:[280,160],D:[360,190]},par={A:'A',B:'A',C:'B',D:'C'},F=[];
+  function fr(cap,hot,root){var s=T(20,20,'find(D) with path compression','m','start');
+    for(var k in par)if(par[k]!==k)s+=E(P[k],P[par[k]],18,18,hot===k?'lnA':'ln',hot===k?'arA':'ar');
+    for(k in P)s+=C('n'+k,P[k][0],P[k][1],18,k===root?'g':(par[k]===k?'a':(k===hot?'w':'box')),k);
+    s+=T(20,60,'parent:','m','start');var i=0;for(k in par){s+=KT('p'+k,20,80+i*18,k+' → '+par[k],'m','start');i++}
+    s+=T(280,212,'union(a, b): parent[find(b)] = find(a). Link ROOTS.','m');F.push({cap:cap,svg:s})}
+  fr('A long chain: D → C → B → A. A is the root (parent[A] = A).');
+  fr('find(D): parent[D] = C ≠ D, keep climbing.','D');
+  fr('parent[C] = B, keep climbing.','C');
+  fr('parent[B] = A, keep climbing.','B');
+  fr('parent[A] = A → root found: A.',null,'A');
+  par.D='A';P.D=[400,140];fr('On the way back: parent[D] = A.','D','A');
+  par.C='A';P.C=[280,140];P.B=[160,140];fr('parent[C] = A. (B already points at A.)','C','A');
+  fr('Flat tree: every later find is ~1 hop.',null);
+  return F};
+
+/* 10. trie */
+A.trie=function(){
+  var N={r:[240,40,'root'],c:[170,90,'c'],d:[320,90,'d'],ca:[170,140,'a'],do:[320,140,'o'],cat:[120,190,'t'],car:[220,190,'r'],dog:[320,190,'g'],cart:[220,236,'t']};
+  var par={c:'r',d:'r',ca:'c',do:'d',cat:'ca',car:'ca',dog:'do',cart:'car'};
+  var have={r:1},end={},F=[];
+  function fr(cap,lit,res){var s=T(20,20,'words: cat, car, cart, dog','m','start');
+    for(var k in par)if(have[k])s+=E(N[par[k]],N[k],k==='c'||k==='d'?18:16,16,lit&&lit.indexOf(k)>=0?'lnA':'ln');
+    for(k in N)if(have[k])s+=C('n'+k,N[k][0],N[k][1],k==='r'?18:16,lit&&lit.indexOf(k)>=0?'a':(end[k]?'g':'box'),N[k][2],k==='r'?'m':'');
+    s+='<circle class="g" cx="400" cy="60" r="8"/>'+T(415,65,'is_end = True','m','start');
+    if(res)s+=KT('res',360,160,res,'','start');F.push({cap:cap,svg:s})}
+  fr('Empty trie: just the root.');
+  [['cat',['c','ca','cat']],['car',['c','ca','car']],['cart',['c','ca','car','cart']],['dog',['d','do','dog']]].forEach(function(w){
+    var nw=w[1].filter(function(k){return !have[k]});w[1].forEach(function(k){have[k]=1});end[w[1][w[1].length-1]]=1;
+    fr('insert("'+w[0]+'"): '+(nw.length<w[1].length?'reuse the shared prefix, ':'')+'create '+nw.length+' node(s), mark last is_end.',w[1])});
+  fr('search("ca"): walk c …',['r','c']);
+  fr('… then a. Node exists, but is_end is False → search = False.',['r','c','ca'],'search("ca") → False');
+  fr('startsWith("ca"): same walk, only needs the node to exist → True.',['r','c','ca'],'startsWith("ca") → True');
+  fr('search("cart"): c → a → r → t, and t is_end → True.',['r','c','ca','car','cart'],'search("cart") → True');
+  fr('search("cow"): c exists, no child "o" → False immediately.',['r','c'],'search("cow") → False');
+  return F};
+
+/* 11. backtracking subsets */
+A.sub=function(){
+  var N={r:[265,41,'[]',50],a:[155,91,'[1]',50],b:[375,91,'[]',50],aa:[90,141,'[1,2]',60],ab:[215,141,'[1]',50],ba:[325,141,'[2]',50],bb:[435,141,'[]',50]};
+  var par={a:'r',b:'r',aa:'a',ab:'a',ba:'b',bb:'b'},lab={a:'+1',b:'skip',aa:'+2',ab:'skip',ba:'+2',bb:'skip'};
+  var seen={},res=[],F=[];
+  function fr(cap,cur){var s=T(20,18,'subsets of [1, 2]: include / skip at each index','m','start');
+    for(var k in par)if(seen[k]){var p=N[par[k]],q=N[k];s+=L(p[0],p[1]+13,q[0],q[1]-13,cur===k?'lnA':'ln');s+=T((p[0]+q[0])/2+(q[0]<p[0]?-14:14),(p[1]+q[1])/2+4,lab[k],'m')}
+    for(k in N)if(seen[k]){var w=N[k][3];s+=B('n'+k,N[k][0]-w/2,N[k][1]-13,w,26,k===cur?'a':(k.length===2&&res.indexOf(N[k][2])>=0?'g':'box'),N[k][2])}
+    s+=KT('res',270,170,'res = ['+res.join(', ')+']','m');F.push({cap:cap,svg:s})}
+  seen.r=1;fr('dfs(i=0, path=[]).','r');
+  var go=function(k,c){seen[k]=1;fr(c,k)};
+  go('a','i=0: include 1 → path = [1].');
+  go('aa','i=1: include 2 → path = [1,2]. i == n: leaf.');res.push('[1,2]');fr('Record a copy: res.append(path[:]).','aa');
+  fr('Backtrack: path.pop() → [1].','a');
+  go('ab','i=1: skip 2 → leaf [1].');res.push('[1]');fr('Record [1].','ab');
+  fr('Backtrack all the way: path = [].','r');
+  go('b','i=0: skip 1 → path = [].');
+  go('ba','i=1: include 2 → leaf [2].');res.push('[2]');fr('Record [2].','ba');
+  fr('Backtrack: pop → [].','b');
+  go('bb','i=1: skip 2 → leaf [].');res.push('[]');fr('Record []. Leaves = answers: 2ⁿ of them.','bb');
+  return F};
+
+/* 12. edit distance DP */
+A.ed=function(){
+  var a='hor',b='ros',m=3,n=3,dp=[],F=[],shown={};
+  for(var i=0;i<=m;i++){dp.push([]);for(var j=0;j<=n;j++)dp[i].push(0)}
+  for(i=m;i>=0;i--)for(j=n;j>=0;j--){if(i===m)dp[i][j]=n-j;else if(j===n)dp[i][j]=m-i;
+    else dp[i][j]=a[i]===b[j]?dp[i+1][j+1]:1+Math.min(dp[i][j+1],dp[i+1][j],dp[i+1][j+1])}
+  function fr(cap,ci,cj){var i,j;var s=T(20,18,'edit distance on suffixes ("hor" → "ros")','m','start')+'<g transform="translate(40,30)">';
+    for(j=0;j<n;j++)s+=T(60+j*50,16,b[j]);s+=T(210,16,'∅','m');
+    for(i=0;i<m;i++)s+=T(15,50+i*50,a[i]);s+=T(15,200,'∅','m');
+    for(i=0;i<=m;i++)for(j=0;j<=n;j++){var dep=ci!=null&&((i===ci&&j===cj+1)||(i===ci+1&&j===cj)||(i===ci+1&&j===cj+1));
+      var c=i===ci&&j===cj?'a':dep?'w':(i===m||j===n)&&shown[i+','+j]?'g':'box';
+      s+='<rect data-k="c'+i+j+'" class="'+c+'" x="'+(35+j*50)+'" y="'+(25+i*50)+'" width="50" height="40"/>';
+      if(shown[i+','+j])s+='<text data-k="t'+i+j+'" x="'+(60+j*50)+'" y="'+(50+i*50)+'" text-anchor="middle">'+dp[i][j]+'</text>'}
+    s+='</g>'+T(300,70,'fill order: bottom-right → top-left','','start')+T(300,96,'→ dp(i, j+1): insert','m','start')+T(300,116,'↓ dp(i+1, j): delete','m','start')+T(300,136,'↘ dp(i+1, j+1): replace / match','m','start')+T(300,166,'green = base cases (one side empty)','m','start');
+    F.push({cap:cap,svg:s})}
+  fr('Empty table. dp[i][j] = cost to turn a[i:] into b[j:].');
+  for(i=0;i<=m;i++){shown[i+','+n]=1}for(j=0;j<=n;j++)shown[m+','+j]=1;
+  fr('Base cases: one side empty → cost = length of the other.');
+  for(i=m-1;i>=0;i--)for(j=n-1;j>=0;j--){shown[i+','+j]=1;
+    var same=a[i]===b[j];fr("dp["+i+"]["+j+"]: '"+a[i]+"' vs '"+b[j]+"' "+(same?'match → copy diagonal = '+dp[i][j]:'differ → 1 + min('+dp[i][j+1]+', '+dp[i+1][j]+', '+dp[i+1][j+1]+') = '+dp[i][j])+'.',i,j)}
+  fr('Answer = dp[0][0] = '+dp[0][0]+'.',0,0);
+  return F};
+
+/* 13. LIS tails */
+A.lis=function(){
+  var nums=[10,9,2,5,3,7,101,18],F=[],tails=[],X=function(i){return 30+i*56};
+  function fr(cap,cur,hk,hc){var s=T(20,18,'nums','m','start')+T(20,108,'tails','m','start');
+    nums.forEach(function(v,i){s+=B('a'+i,X(i),28,48,28,i===cur?'a':(cur!=null&&i<cur?'box':'box'),v,cur!=null&&i<cur?'m':'')});
+    tails.forEach(function(v,k){s+=B('t'+k,X(k),118,48,28,k===hk?hc:'box',v)});
+    s+=KT('len',30,175,'len(tails) = '+tails.length+'  (tails is not the LIS itself, only its length is right)','m','start');F.push({cap:cap,svg:s})}
+  fr('tails[k] = smallest possible tail of an increasing run of length k+1.');
+  nums.forEach(function(x,i){var lo=0,hi=tails.length;while(lo<hi){var md=(lo+hi)>>1;if(tails[md]<x)lo=md+1;else hi=md}
+    fr('x = '+x+': bisect_left(tails, '+x+') = '+lo+'.',i);
+    if(lo===tails.length){tails.push(x);fr(x+' is bigger than every tail → append.',i,lo,'g')}
+    else{var old=tails[lo];tails[lo]=x;fr('Replace '+old+' with '+x+' (smaller tail = more room later).',i,lo,'w')}});
+  fr('LIS length = '+tails.length+'.');
+  return F};
+
+/* engine: keyed patch so moved items glide */
+function sync(o,n){
+  var i;for(i=o.attributes.length-1;i>=0;i--){var an=o.attributes[i].name;if(!n.hasAttribute(an)&&an!=='class'||an==='class'&&!n.hasAttribute('class'))o.removeAttribute(an)}
+  for(i=0;i<n.attributes.length;i++){var at=n.attributes[i];if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value)}
+  var oc=o.children,nc=n.children;
+  if(oc.length!==nc.length||!nc.length){if(o.innerHTML!==n.innerHTML)o.innerHTML=n.innerHTML;return}
+  for(i=0;i<nc.length;i++){if(oc[i].tagName!==nc[i].tagName){o.innerHTML=n.innerHTML;return}}
+  for(i=0;i<nc.length;i++)sync(oc[i],nc[i])}
+function patch(svg,html,first){
+  var t=document.createElementNS(NS,'svg');t.innerHTML=html;
+  var old={},kids=Array.prototype.slice.call(svg.children);
+  kids.forEach(function(c){var k=c.getAttribute('data-k');if(k)old[k]=c;else svg.removeChild(c)});
+  Array.prototype.slice.call(t.children).forEach(function(nd){
+    var k=nd.getAttribute('data-k'),o=k&&old[k];
+    if(o){delete old[k];sync(o,nd);svg.appendChild(o)}
+    else{if(k&&!first&&!RM){nd.classList.add('enter');svg.appendChild(nd);nd.getBoundingClientRect();requestAnimationFrame(function(){nd.classList.remove('enter')})}else svg.appendChild(nd)}});
+  for(var k in old)svg.removeChild(old[k])}
+
+function setup(fig){
+  var gen=A[fig.getAttribute('data-anim')],svg=fig.querySelector('svg');if(!gen||!svg)return;
+  var F;try{F=gen()}catch(e){return}
+  fig.classList.add('anim');
+  var fc=fig.querySelector('figcaption');
+  var cap=document.createElement('div');cap.className='cap';cap.setAttribute('aria-live','polite');
+  var ctl=document.createElement('div');ctl.className='ctl';
+  function btn(txt,title){var b=document.createElement('button');b.type='button';b.textContent=txt;b.title=title;b.setAttribute('aria-label',title);ctl.appendChild(b);return b}
+  var bR=btn('⟲','Reset'),bB=btn('◀','Step back'),bP=btn('▶','Play'),bF=btn('▶|','Step forward');
+  var cnt=document.createElement('span');cnt.className='cnt';ctl.appendChild(cnt);
+  fig.insertBefore(cap,fc||null);fig.insertBefore(ctl,cap);
+  var i=0,timer=null,visible=false,want=false;
+  function show(first){patch(svg,F[i].svg,first);cap.textContent=F[i].cap;cnt.textContent=(i+1)+' / '+F.length}
+  function tick(){if(i<F.length-1){i++;show()}else{stop();want=false;bP.textContent='↻';bP.title='Replay'}}
+  function start(){if(timer)return;timer=setInterval(tick,1700);bP.textContent='❚❚';bP.title='Pause';bP.classList.add('play')}
+  function stop(){clearInterval(timer);timer=null;bP.textContent='▶';bP.title='Play';bP.classList.remove('play')}
+  bP.onclick=function(){if(timer){stop();want=false}else{if(i>=F.length-1){i=0;show()}want=true;start()}};
+  bF.onclick=function(){stop();want=false;if(i<F.length-1){i++;show()}};
+  bB.onclick=function(){stop();want=false;if(i>0){i--;show()}};
+  bR.onclick=function(){stop();want=false;i=0;show()};
+  show(true);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible&&want)start();else if(!visible&&timer){stop()}})},{threshold:.35}).observe(fig)}
+  else if(want)start();
+}
+function init(){Array.prototype.forEach.call(document.querySelectorAll('figure[data-anim]'),setup)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body></html>
