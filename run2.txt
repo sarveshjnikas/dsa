@@ -359,18 +359,6 @@ class Solution:
 # SPACE COMPLEXITY IS O(N), STORING THE PARENT OF EACH NODE
 
 
-class Solution:
-    def splitArray(self, nums, k):
-        ans = float("inf)
-        left = 0
-        right = sum(numsxqqq)
-        for 
-        return ans
-{
-    foo: (1, )
-}
-
-
 import heapq
 class TimeMap:
     def __init__(self):
@@ -435,6 +423,7 @@ class MedianFinder:
             return -1 * self.first_heap[0]
         else:
             return self.second_heap[0]
+
 import random
 class RandomizedSet:
     def __init__(self):
@@ -474,3 +463,126 @@ class RandomizedSet:
         r = random.randint(0, self.ct-1)
         return self.mapping[r]
     
+
+# WORKS BUT THIS IS NOT O(N) AS PER THE REQUIREMENTS
+class Solution:
+    def longestConsecutive(self, nums):
+        mi = min(nums)
+        ma = max(nums)
+        p = [0]*(ma-mi+1)
+
+        for num in nums:
+            p[num - mi] = 1
+
+        left = 0
+        best = 0
+        le = 0 
+        for right in range(len(p)):
+            if p[right] == 1:
+                le += 1
+            else:
+                best = max(best, le)
+                le = 0
+                left = right
+        return best
+
+
+class Solution:
+    def splitArray(self, nums, k):
+        parents = {}
+        best = 0
+
+        def union(large, small):
+            parent(large) = find(small)
+            return
+
+        # THIS SHOULD FIND ROOT OF ANY NODE
+        def find(num):
+            s = num
+            while s != parent[s]:
+                s = parent[s]
+            return s
+
+        for num in nums:
+            if num-1 not in parents and num+1 not in parents:
+                parents[num] = num
+                continue
+
+            if num-1 in parents:
+                union(num, num-1)
+
+            if num+1 in parents:
+                union(num+1, num) 
+            
+        return best
+
+
+class ListNode:
+    def __init__(self, val=0, key=0, next=None, prev=None):
+        self.val = val
+        self.next = next
+        self.prev = prev
+        self.key = key
+        
+class LRUCache:
+    def __init__(self, capacity):
+        self.cap = capacity
+        self.cache = {}
+        self.size = 0
+        self.head = ListNode()
+        self.tail = ListNode()
+        self.head.next = self.tail
+        self.tail.prev = self.head
+    
+    def getlrukey(self):
+        return self.head.next.key
+
+    def addusedkey(self, key):
+        node = self.cache[key]
+        next = node.next
+        prev = node.prev
+
+        if prev:
+            next.prev = prev
+            prev.next = next
+
+        tail = self.tail
+        last = self.tail.prev
+
+
+        node.next = tail
+        node.prev = last
+        tail.prev = node
+        last.next  = node
+        return 
+
+    def get(self, key):
+        if key in self.cache:
+            self.addusedkey(key)
+            return self.cache[key].val
+        return -1
+
+    def put(self, key, value):
+        # NODE IS ALREADY THERE JUST UPDATE THE VALUE
+        if key in self.cache:   
+            self.cache[key].val = value 
+            self.addusedkey(key)
+        else:
+            if self.size == self.cap:
+                # REMOVE NODE FROM THE LINKED LIST
+                lrukey = self.getlrukey()
+                node = self.cache[lrukey]
+                next = node.next
+                prev = node.prev # THIS SHOULD BE HEAD
+                
+                prev.next = next
+                next.prev = prev
+
+                # REMOVE NODE FROM THE CACHE
+                del self.cache[lrukey]
+                self.size -= 1
+
+            self.cache[key] = ListNode(value, key)
+            self.addusedkey(key)
+            self.size += 1
+        return
