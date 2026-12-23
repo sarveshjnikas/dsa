@@ -625,3 +625,39 @@ class Solution:
             if find(a) == find(b):
                 return False
         return True
+
+
+class Solution:
+    def splitArray(self, nums: list[int], k: int) -> int:
+        # I HAD SOME INKLING THAT THIS HAD SOMETHING TO DO WITH BINARY SEARCH + FEASIBLE PATTERN
+        # WE ARE TASKED WITH SPLITTING AN ARRAY SO THAT THE MAXIMUM OF A SUBARRAY IS MINIMISED. 
+        # FIRST, WE CAN CHECK IF A CERTAIN NUMBER CAN WORK AS THE MAXIMUM BY SPLITTING THE ARRAY SO THAT SUM DOES NOT CROSS THAT NUMBER 
+        # AND THEN MAKING SURE THAT THE NUMBER OF CUTS ARE LESS THAN OR EQUAL TO K. (IF LESS, WE CAN ALWAYS SPLIT INTO MORE WITHOUT DISTURBING THE MAXIMUM)
+
+        def feasible(m):
+            tot = 0
+            splits = 1
+            for num in nums:
+                if tot + num > m:
+                    tot = num
+                    splits += 1
+                else:
+                    tot = tot + num
+            return splits <= k
+
+        l = max(nums)
+        r = sum(nums)
+
+        while l<=r:
+            m = (l+r) // 2
+
+            if feasible(m):
+                r = m - 1 
+            else:
+                l = m + 1
+
+        return r + 1
+
+# TIME COMPLEXITY: WE ARE RUNNIG BINARY SEARCH OVER SUM(NUMS) - MAX(NUMS) SAY S, O(logS * len(nums))
+# SPACE COMPLEXITY: O(1) AS STORING NOTHING. 
+
