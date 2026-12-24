@@ -714,6 +714,7 @@ for i in range(2, int(n ** 0.5) + 1):
 <li><code>[[0]*n for _ in range(m)]</code>, never <code>[[0]*n]*m</code>.</li>
 <li><code>res.append(sub[:])</code>: copy before you append in backtracking.</li>
 <li><code>not stack or stack.pop() != x</code>: short-circuit, so pop only runs if the stack is non-empty.</li>
+<li><code>ss *= int(mul)</code> is not one step: Python writes out every character of the result. Decode String (394) is <b>O(n + L)</b> time and space (n = input, L = output), not O(n). <code>"100000[a]"</code> is 9 characters to read, but that one line writes 100,000.</li>
 <li>Pandas: use <code>.iloc[k]</code> for position. <code>[k]</code> is a label, which is wrong after a sort.</li>
 </ul></section>
 </main></div>
