@@ -758,3 +758,53 @@ class Solution:
             best = max(best, area)
 
         return best
+
+---------------------------------------------------------------
+
+class Solution:
+    def longestConsecutive(self, nums):
+        parent = {}
+
+        def union(num1, num2):
+            parent[find(num1)] = find(num2)
+            return
+
+        def find(num):
+            s = num
+            path = []
+
+            while s != parent[s]:
+                path.append(s)
+                s = parent[s]
+
+            for i in path:
+                parent[i]= s
+            return s
+
+        # nums = set(nums)
+        for num in nums:
+            if num not in parent:
+                parent[num] = num
+
+            if num-1 in parent:
+                union(num-1, num)
+
+            if num+1 in parent:
+                union(num+1, num)
+
+        ct = {}
+        for i in parent:
+            par = find(i)
+            if par in ct:
+                ct[par] += 1
+            else:
+                ct[par] = 1
+
+        return max(ct.values()) if ct else 0
+
+TIME:   O(N*log(N))
+SPACE:  O(N)
+
+---------------------------------------------------------------
+
+
