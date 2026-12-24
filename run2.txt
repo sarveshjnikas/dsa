@@ -724,3 +724,37 @@ TIME:   O(N*logN)
 SPACE:  O(N)
 
 ---------------------------------------------------------------
+
+
+class Solution:
+    def largestRectangleArea(self, heights):
+        # BRUTE FORCE WOULD BE TO CHECK FOR EACH COMBINATION OF START AND END IN O(N^2)
+        # ANY RECTANGLE IS LIMITED IN HEIGHT BY THE SHORTEST BAR IN IT.
+        # SO FOR EACH i WE ASK: IF heights[i] WERE THAT SHORTEST BAR, WHAT WOULD BE THE MAXIMUM AREA?
+
+        stack = []
+        best = 0
+        for i in range(len(heights)):
+            if not stack:
+                stack.append((i, heights[i]))
+                continue
+            
+            while stack and heights[i] < stack[-1][1]:
+                idx, height = stack.pop()
+                left = stack[-1][0] if stack else -1
+                width = i - left - 1
+                area = height * width
+                best = max(best, area)
+
+            stack.append((i, heights[i]))
+
+        right = len(heights)
+
+        while stack:
+            idx, height = stack.pop()
+            left = stack[-1][0] if stack else -1
+            width = right - left - 1
+            area = height * width
+            best = max(best, area)
+
+        return best
