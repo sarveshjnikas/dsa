@@ -808,3 +808,41 @@ SPACE:  O(N)
 ---------------------------------------------------------------
 
 
+class Solution:
+    def decodeString(self, s):
+        stack = []
+        i = 0
+        ans = ""
+        dig = ""
+        while i < len(s):
+            # EACH ENTRY ON THE STACK IS GOING TO HAVE THE MULTIPLIED AND THE SMALL STRING
+            # WHENEVER WE SEE A CLOSING BRACKET, THE LAST ENTRY ON THE STACK GETS CLEARED AND WE GET A FULL SMALL STRING
+            # IF THE STACK IS STILL NOT EMPTY, THIS FULL SMALL STRING IS GOING TO GET ATTACHED TO THE SMALL STRING OF CURRENT ENTRY ON THE STACK
+            if s[i] == "]":
+                mul, ss = stack.pop()
+                print(mul, ss)
+                ss *= int(mul)
+                if not stack:
+                    ans = ans + ss
+                else:
+                    stack[-1][1] += ss
+            elif s[i] == "[":
+                stack.append([dig, ""])
+                dig = ""
+            elif s[i].isdigit():
+                dig = dig + s[i]
+            elif s[i].isalpha():
+                if not stack:
+                    ans += s[i]
+                else:
+                    stack[-1][1] += s[i]
+                
+            i +=1
+        return ans
+
+TIME:   O(n+L)
+SPACE:  O(n+L)
+
+# ss *= int(mul) IS NOT ONE STEP: PYTHON WRITES OUT EVERY CHARACTER OF THE RESULT.
+# SO TIME = READING THE INPUT (n) + WRITING THE OUTPUT (L) = O(n + L), NOT O(n).
+---------------------------------------------------------------
