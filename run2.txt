@@ -869,6 +869,31 @@ SPACE:  O(1)
 ---------------------------------------------------------------
 
 class Solution:
+    def findDuplicate(self, nums):
+        # EXACTLY ONE NUMBER APPRERS MORE THAN ONCE. WE HAVE TO RETURN IT WITHOUT MODIFYING THE ARRAY AND USING ONLY CONSTANT SPACE.
+        slow = 0
+        fast = 0
+
+        while True:
+            slow = nums[slow]
+            fast = nums[nums[fast]]
+            if slow == fast:
+                break
+
+        start1 = 0
+        start2 = slow
+        while start1 != start2:
+            start1 = nums[start1]
+            start2 = nums[start2]
+        return start1
+
+TIME:   O(N)
+SPACE:  O(1)
+
+---------------------------------------------------------------
+
+
+class Solution:
     def longestValidParentheses(self, s):
         stack = []
         count = 0
@@ -882,3 +907,5 @@ class Solution:
         return  
 
 
+[3,1,3,4,2]
+slo
