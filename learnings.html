@@ -26,6 +26,10 @@ nav a{display:flex;justify-content:space-between;align-items:center;gap:.4rem;pa
 nav a:hover{background:var(--accent-soft);color:var(--accent)}
 nav a .dot{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none}
 main{min-width:0}
+nav h2:not(:first-child){margin-top:1rem}
+h2.group{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:2.2rem 0 .7rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+header+h2.group{margin-top:.5rem}
+.card a{color:var(--accent)}
 header{margin-bottom:1.5rem}
 header h1{font-size:2rem;margin:0 0 .3rem;letter-spacing:-.02em}
 header p{margin:.2rem 0;color:var(--mute)}
@@ -89,28 +93,35 @@ figure.anim svg .hot{stroke-width:3}
 </defs></svg>
 <div class="wrap">
 <nav>
-<h2>Topics</h2>
+<h2>Foundations</h2>
 <a href="#t0">0 · Before any problem</a>
+<h2>Arrays &amp; strings</h2>
 <a href="#t1">1 · Hashmaps &amp; counting</a>
 <a href="#t2">2 · Two pointers</a>
 <a href="#t3">3 · Sliding window</a>
 <a href="#t4">4 · Prefix sum</a>
-<a href="#t5">5 · Binary search <span class="dot" title="weak spot"></span></a>
+<a href="#t5">5 · Intervals</a>
 <a href="#t6">6 · Monotonic stack</a>
-<a href="#t7">7 · Intervals</a>
-<a href="#t8">8 · Linked list</a>
-<a href="#t9">9 · Heaps <span class="dot" title="weak spot"></span></a>
-<a href="#t10">10 · Trees</a>
-<a href="#t11">11 · Graphs: BFS/DFS/topo</a>
-<a href="#t12">12 · Weighted shortest paths</a>
-<a href="#t13">13 · Union-Find <span class="dot" title="weak spot"></span></a>
-<a href="#t14">14 · Tries <span class="dot" title="weak spot"></span></a>
-<a href="#t15">15 · Backtracking</a>
-<a href="#t16">16 · Dynamic programming</a>
-<a href="#t17">17 · Greedy</a>
-<a href="#t18">18 · Design <span class="dot" title="weak spot"></span></a>
-<a href="#t19">19 · Bits &amp; math</a>
-<a href="#t20">20 · Python gotchas</a>
+<h2>Searching &amp; ordering</h2>
+<a href="#t7">7 · Binary search <span class="dot" title="weak spot"></span></a>
+<a href="#t8">8 · Heaps <span class="dot" title="weak spot"></span></a>
+<h2>Linked structures</h2>
+<a href="#t9">9 · Linked list</a>
+<a href="#t10">10 · Slow / fast pointers</a>
+<a href="#t11">11 · Trees</a>
+<a href="#t12">12 · Tries <span class="dot" title="weak spot"></span></a>
+<h2>Graphs</h2>
+<a href="#t13">13 · Graphs: BFS/DFS/topo</a>
+<a href="#t14">14 · Weighted shortest paths</a>
+<a href="#t15">15 · Union-Find <span class="dot" title="weak spot"></span></a>
+<h2>Recursion &amp; optimisation</h2>
+<a href="#t16">16 · Backtracking</a>
+<a href="#t17">17 · Dynamic programming</a>
+<a href="#t18">18 · Greedy</a>
+<h2>Design &amp; extras</h2>
+<a href="#t19">19 · Design <span class="dot" title="weak spot"></span></a>
+<a href="#t20">20 · Bits &amp; math</a>
+<a href="#t21">21 · Python gotchas</a>
 </nav>
 <main>
 <header>
@@ -119,6 +130,8 @@ figure.anim svg .hot{stroke-width:3}
 <div class="legend"><span class="tag when">When to use</span><span class="tag trick">Core trick</span><span class="tag tpl">Template</span><span class="tag pit">My pitfalls</span><span class="tag weak">weak spot</span></div>
 </header>
 
+<h2 class="group">Foundations</h2>
+
 <section class="card" id="t0"><h2><span class="num">0</span>Before any problem</h2>
 <ul>
 <li>Say the brute force first, with its complexity. Then ask what work it repeats.</li>
@@ -126,6 +139,8 @@ figure.anim svg .hot{stroke-width:3}
 <li>Constraints are hints. "solve in log time" means some kind of binary search. If n can be 2<sup>31</sup>, no array that big (Pow(x,n) blew memory).</li>
 <li>Prefix means the elements before i, suffix means the elements after i.</li>
 </ul></section>
+
+<h2 class="group">Arrays &amp; strings</h2>
 
 <section class="card" id="t1"><h2><span class="num">1</span>Hashmaps &amp; counting</h2>
 <div class="part when-box"><span class="tag when">When to use</span> "have I seen this", grouping (anagrams: sorted word or count tuple as the key), frequencies.</div>
@@ -167,7 +182,7 @@ for x in s:
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li><b>Trapping rain water:</b> the water at a bar depends on the tallest wall on the left and on the right. <q>IF LEFT MAX &lt; RIGHT MAX WE CAN BE CERTAIN IT IS LEFT MAX LIMITING THE LEFT POINTER</q>. Compute the left side and move left. O(1) space.</li>
 <li>3Sum: sort, fix i, two pointers on the rest, skip duplicates.</li>
-<li>Linked list: fast/slow pointers for the middle and for cycles. For "remove nth from end", start the fast pointer n ahead and use a dummy node <q>so that if head is removed it also works</q>.</li>
+<li>Linked list: fast/slow pointers for the middle and for cycles (own section: <a href="#t10">Slow / fast pointers</a>). For "remove nth from end", start the fast pointer n ahead and use a dummy node <q>so that if head is removed it also works</q>.</li>
 </ul></div>
 <figure data-anim="trap"><svg viewBox="0 0 520 200" width="520">
 <text x="20" y="22">leftMax = 80 &lt; rightMax = 110</text>
@@ -242,40 +257,17 @@ for x in nums:
     seen[pre] = seen.get(pre, 0) + 1</code></pre></div>
 </section>
 
-<section class="card" id="t5"><h2><span class="num">5</span>Binary search (incl. on answer) <span class="tag weak">weak spot</span></h2>
-<div class="part when-box"><span class="tag when">When to use</span> sorted data, "log time", or <b>"min X such that feasible"</b> / "max X such that ok" (Koko, ship capacity, split array). The answer space is monotonic: if speed k works, k+1 works too.</div>
+<section class="card" id="t5"><h2><span class="num">5</span>Intervals</h2>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
-<li>For the answer space, <code>lo</code> = best case and <code>hi</code> = a value that surely works (<code>max(piles)</code>, <code>sum(nums)</code>).</li>
-<li>When it ends: <b>left = first valid value, right = last invalid value.</b> TimeMap "latest ≤ t" returns <code>arr[right]</code>.</li>
-<li>Rotated array: one half is always sorted. Check whether the target lies in the sorted half. Use <code>nums[m] &gt;= nums[l]</code> (≥ because m can land on l).</li>
-<li>Peak element: if <code>nums[m] &lt; nums[m+1]</code> a peak exists to the right, otherwise in [0, m].</li>
+<li>Sort by start. If <code>start &lt;= last_end</code>, merge (<code>last_end = max(...)</code>), otherwise append.</li>
+<li>Insert interval: add the small ones before, combine the overlapping ones, then add the big ones after.</li>
 </ul></div>
-<figure data-anim="bs"><svg viewBox="0 0 560 140" width="560">
-<text x="20" y="22" class="m">feasible(x) over the answer space lo … hi</text>
-<rect class="r" x="20" y="40" width="50" height="38" rx="6"/><text x="45" y="64" text-anchor="middle">✗</text>
-<rect class="r" x="70" y="40" width="50" height="38" rx="6"/><text x="95" y="64" text-anchor="middle">✗</text>
-<rect class="r" x="120" y="40" width="50" height="38" rx="6"/><text x="145" y="64" text-anchor="middle">✗</text>
-<rect class="r" x="170" y="40" width="50" height="38" rx="6"/><text x="195" y="64" text-anchor="middle">✗</text>
-<rect class="g" x="220" y="40" width="50" height="38" rx="6"/><text x="245" y="64" text-anchor="middle">✓</text>
-<rect class="g" x="270" y="40" width="50" height="38" rx="6"/><text x="295" y="64" text-anchor="middle">✓</text>
-<rect class="g" x="320" y="40" width="50" height="38" rx="6"/><text x="345" y="64" text-anchor="middle">✓</text>
-<rect class="g" x="370" y="40" width="50" height="38" rx="6"/><text x="395" y="64" text-anchor="middle">✓</text>
-<line x1="220" y1="32" x2="220" y2="88" style="stroke:var(--accent);stroke-width:2.5"/>
-<text x="195" y="106" text-anchor="middle" style="fill:var(--bad);font-weight:700">right</text>
-<text x="195" y="122" text-anchor="middle" class="m">last invalid</text>
-<text x="250" y="106" text-anchor="middle" style="fill:var(--good);font-weight:700">left</text>
-<text x="262" y="122" text-anchor="middle" class="m">first valid = answer</text>
-<text x="440" y="56" class="m">valid ⇒ r = m − 1</text>
-<text x="440" y="74" class="m">invalid ⇒ l = m + 1</text>
-</svg><figcaption>A monotonic no/yes line. The loop ends with l and r straddling the boundary.</figcaption></figure>
 <div class="part"><span class="tag tpl">Template</span>
-<pre><code class="language-python">l, r = lo, hi
-while l &lt;= r:
-    m = (l + r) // 2
-    if feasible(m): r = m - 1
-    else:           l = m + 1
-return l</code></pre></div>
-<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>I didn't finish split array. <code>feasible(cap)</code> = greedily count the pieces with sum ≤ cap and check <code>pieces &lt;= k</code>. Range = <code>[max(nums), sum(nums)]</code>.</li></ul></div>
+<pre><code class="language-python">intervals.sort()
+res = []
+for s, e in intervals:
+    if res and s &lt;= res[-1][1]: res[-1][1] = max(res[-1][1], e)
+    else: res.append([s, e])</code></pre></div>
 </section>
 
 <section class="card" id="t6"><h2><span class="num">6</span>Stacks / monotonic stack</h2>
@@ -308,45 +300,46 @@ for i, x in enumerate(a):
     st.append(i)</code></pre></div>
 </section>
 
-<section class="card" id="t7"><h2><span class="num">7</span>Intervals</h2>
+<h2 class="group">Searching &amp; ordering</h2>
+
+<section class="card" id="t7"><h2><span class="num">7</span>Binary search (incl. on answer) <span class="tag weak">weak spot</span></h2>
+<div class="part when-box"><span class="tag when">When to use</span> sorted data, "log time", or <b>"min X such that feasible"</b> / "max X such that ok" (Koko, ship capacity, split array). The answer space is monotonic: if speed k works, k+1 works too.</div>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
-<li>Sort by start. If <code>start &lt;= last_end</code>, merge (<code>last_end = max(...)</code>), otherwise append.</li>
-<li>Insert interval: add the small ones before, combine the overlapping ones, then add the big ones after.</li>
+<li>For the answer space, <code>lo</code> = best case and <code>hi</code> = a value that surely works (<code>max(piles)</code>, <code>sum(nums)</code>).</li>
+<li>When it ends: <b>left = first valid value, right = last invalid value.</b> TimeMap "latest ≤ t" returns <code>arr[right]</code>.</li>
+<li>Rotated array: <b>at least one half is always sorted</b>. Test it with <code>nums[l] &lt;= nums[m]</code> (≤ because l and m can be the same index). Search (33): check whether the target lies in the sorted half.</li>
+<li>Min of rotated array (153): the sorted half's first element is its smallest, so save it as <code>best</code>, then drop that whole half <b>including m</b> and search the other. O(log n) time, O(1) space.</li>
+<li>Peak element: if <code>nums[m] &lt; nums[m+1]</code> a peak exists to the right, otherwise in [0, m].</li>
 </ul></div>
+<figure data-anim="bs"><svg viewBox="0 0 560 140" width="560">
+<text x="20" y="22" class="m">feasible(x) over the answer space lo … hi</text>
+<rect class="r" x="20" y="40" width="50" height="38" rx="6"/><text x="45" y="64" text-anchor="middle">✗</text>
+<rect class="r" x="70" y="40" width="50" height="38" rx="6"/><text x="95" y="64" text-anchor="middle">✗</text>
+<rect class="r" x="120" y="40" width="50" height="38" rx="6"/><text x="145" y="64" text-anchor="middle">✗</text>
+<rect class="r" x="170" y="40" width="50" height="38" rx="6"/><text x="195" y="64" text-anchor="middle">✗</text>
+<rect class="g" x="220" y="40" width="50" height="38" rx="6"/><text x="245" y="64" text-anchor="middle">✓</text>
+<rect class="g" x="270" y="40" width="50" height="38" rx="6"/><text x="295" y="64" text-anchor="middle">✓</text>
+<rect class="g" x="320" y="40" width="50" height="38" rx="6"/><text x="345" y="64" text-anchor="middle">✓</text>
+<rect class="g" x="370" y="40" width="50" height="38" rx="6"/><text x="395" y="64" text-anchor="middle">✓</text>
+<line x1="220" y1="32" x2="220" y2="88" style="stroke:var(--accent);stroke-width:2.5"/>
+<text x="195" y="106" text-anchor="middle" style="fill:var(--bad);font-weight:700">right</text>
+<text x="195" y="122" text-anchor="middle" class="m">last invalid</text>
+<text x="250" y="106" text-anchor="middle" style="fill:var(--good);font-weight:700">left</text>
+<text x="262" y="122" text-anchor="middle" class="m">first valid = answer</text>
+<text x="440" y="56" class="m">valid ⇒ r = m − 1</text>
+<text x="440" y="74" class="m">invalid ⇒ l = m + 1</text>
+</svg><figcaption>A monotonic no/yes line. The loop ends with l and r straddling the boundary.</figcaption></figure>
 <div class="part"><span class="tag tpl">Template</span>
-<pre><code class="language-python">intervals.sort()
-res = []
-for s, e in intervals:
-    if res and s &lt;= res[-1][1]: res[-1][1] = max(res[-1][1], e)
-    else: res.append([s, e])</code></pre></div>
+<pre><code class="language-python">l, r = lo, hi
+while l &lt;= r:
+    m = (l + r) // 2
+    if feasible(m): r = m - 1
+    else:           l = m + 1
+return l</code></pre></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>I didn't finish split array. <code>feasible(cap)</code> = greedily count the pieces with sum ≤ cap and check <code>pieces &lt;= k</code>. Range = <code>[max(nums), sum(nums)]</code>.</li></ul></div>
 </section>
 
-<section class="card" id="t8"><h2><span class="num">8</span>Linked list</h2>
-<div class="part"><span class="tag trick">Core tricks</span><ul>
-<li>Use a dummy head almost always.</li>
-<li>Reverse: draw it (below).</li>
-<li>Palindrome list: find the middle with slow/fast, reverse the second half, compare.</li>
-<li>Copy with random pointer: first pass builds the copies and the map old→new, second pass wires <code>random</code>.</li>
-</ul></div>
-<figure data-anim="ll"><svg viewBox="0 0 520 110" width="520">
-<text x="20" y="18" class="m">one step of reverse</text>
-<rect class="g" x="20" y="40" width="70" height="36" rx="6"/><text x="55" y="63" text-anchor="middle">prev</text>
-<rect class="a" x="170" y="40" width="70" height="36" rx="6"/><text x="205" y="63" text-anchor="middle">cur</text>
-<rect class="box" x="320" y="40" width="70" height="36" rx="6"/><text x="355" y="63" text-anchor="middle">nxt</text>
-<path class="lnA" d="M168 58 L94 58" marker-end="url(#arA)"/><text x="131" y="34" text-anchor="middle" class="m">cur.next = prev</text>
-<path class="lnR" d="M242 58 L316 58"/><text x="279" y="34" text-anchor="middle" class="m">saved first</text>
-<text x="20" y="100" class="m">then prev = cur, cur = nxt</text>
-</svg></figure>
-<div class="part"><span class="tag tpl">Template</span>
-<pre><code class="language-python">prev = None
-while cur:
-    nxt = cur.next
-    cur.next = prev
-    prev, cur = cur, nxt
-return prev</code></pre></div>
-</section>
-
-<section class="card" id="t9"><h2><span class="num">9</span>Heaps <span class="tag weak">weak spot</span></h2>
+<section class="card" id="t8"><h2><span class="num">8</span>Heaps <span class="tag weak">weak spot</span></h2>
 <div class="part when-box"><span class="tag when">When to use</span> you keep needing the smallest or largest. Top k, k-th largest, merge k lists, running median, Dijkstra.</div>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li><b>K largest:</b> a <i>min</i> heap of size k. Push, and if size &gt; k, pop. The root is the k-th largest. O(n log k).</li>
@@ -383,7 +376,98 @@ def median():
 <div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>TimeMap doesn't need a heap at all, since timestamps arrive increasing. Use list append plus binary search (heappush there isn't even guaranteed to keep the list sorted).</li></ul></div>
 </section>
 
-<section class="card" id="t10"><h2><span class="num">10</span>Trees</h2>
+<h2 class="group">Linked structures</h2>
+
+<section class="card" id="t9"><h2><span class="num">9</span>Linked list</h2>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>Use a dummy head almost always.</li>
+<li>Reverse: draw it (below).</li>
+<li>Palindrome list: find the middle with <a href="#t10">slow/fast</a>, reverse the second half, compare.</li>
+<li>Copy with random pointer: first pass builds the copies and the map old→new, second pass wires <code>random</code>.</li>
+</ul></div>
+<figure data-anim="ll"><svg viewBox="0 0 520 110" width="520">
+<text x="20" y="18" class="m">one step of reverse</text>
+<rect class="g" x="20" y="40" width="70" height="36" rx="6"/><text x="55" y="63" text-anchor="middle">prev</text>
+<rect class="a" x="170" y="40" width="70" height="36" rx="6"/><text x="205" y="63" text-anchor="middle">cur</text>
+<rect class="box" x="320" y="40" width="70" height="36" rx="6"/><text x="355" y="63" text-anchor="middle">nxt</text>
+<path class="lnA" d="M168 58 L94 58" marker-end="url(#arA)"/><text x="131" y="34" text-anchor="middle" class="m">cur.next = prev</text>
+<path class="lnR" d="M242 58 L316 58"/><text x="279" y="34" text-anchor="middle" class="m">saved first</text>
+<text x="20" y="100" class="m">then prev = cur, cur = nxt</text>
+</svg></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">prev = None
+while cur:
+    nxt = cur.next
+    cur.next = prev
+    prev, cur = cur, nxt
+return prev</code></pre></div>
+</section>
+
+<section class="card" id="t10"><h2><span class="num">10</span>Slow / fast pointers (Floyd)</h2>
+<div class="part when-box"><span class="tag when">When to use</span> cycle detection, middle of a list, "where does the cycle start", and <b>Find the Duplicate Number (287)</b>: any array whose values are all valid indexes, solved in O(1) space.</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li><b>The array is secretly a linked list.</b> If every value is in 1..n and there are n+1 slots, each value is a valid index, so read <code>nums[i]</code> as "from i, go to nums[i]".</li>
+<li>A duplicate means two indexes point to the same node. <b>Two arrows into one node is where a cycle starts</b>, so "find the duplicate" becomes "find the cycle's start".</li>
+<li>No value is 0, so nothing points back to index 0. Start there: you walk in along a tail and then loop forever (finite nodes, every note names a real node).</li>
+<li><b>Phase 1:</b> same start, slow moves 1, fast moves 2, stop when they meet. <code>while True</code> is safe only when a cycle is guaranteed (287). A normal list needs <code>while fast and fast.next</code>.</li>
+<li>Drop the "meet" check and run to the end: slow is at the <b>middle</b>. Same loop, different question.</li>
+<li><b>Phase 2:</b> one pointer from the start, one from the meeting point, both move 1. They meet at the cycle's start (why: the picture below).</li>
+</ul></div>
+<figure><svg viewBox="0 0 560 255" width="560">
+<text x="20" y="20" class="m">a = tail (start → S), b = S → meeting point M, c = M → back to S</text>
+<circle class="a" cx="40" cy="110" r="14"/><text x="40" y="115" text-anchor="middle">0</text>
+<path class="ln" d="M56 110 L242 110" marker-end="url(#ar)"/>
+<text x="150" y="100" text-anchor="middle" style="fill:var(--accent);font-weight:700">a</text>
+<circle cx="340" cy="110" r="80" fill="none" style="stroke:var(--line);stroke-width:1.5"/>
+<path class="lnA" d="M260 110 A80 80 0 0 1 380 40.7" marker-end="url(#arA)"/>
+<path d="M380 40.7 A80 80 0 1 1 260 110" fill="none" style="stroke:var(--good);stroke-width:2"/>
+<circle class="w" cx="260" cy="110" r="14"/><text x="260" y="115" text-anchor="middle">S</text>
+<circle class="g" cx="380" cy="40.7" r="14"/><text x="380" y="45.7" text-anchor="middle">M</text>
+<text x="290" y="45" text-anchor="middle" style="fill:var(--accent);font-weight:700">b</text>
+<text x="440" y="185" text-anchor="middle" style="fill:var(--good);font-weight:700">c</text>
+<text x="20" y="208">slow walks <tspan style="fill:var(--accent)">a + b</tspan>, fast walks <tspan style="fill:var(--accent)">2(a + b)</tspan>. Same node, so fast's extra a + b is k full laps.</text>
+<text x="20" y="228">a + b = k(b + c)  ⇒  <tspan style="font-weight:700">a = c + (k − 1) laps</tspan></text>
+<text x="20" y="248" class="m">So from M, walking a steps lands exactly on S.</text>
+</svg><figcaption>The general picture. Extra laps bring you back to the same node, so they never change where phase 2 ends.</figcaption></figure>
+<figure data-anim="floyd"><svg viewBox="0 0 540 190" width="540">
+<text x="20" y="20" class="m">nums = [1,3,4,2,2]: index i points to nums[i]</text>
+<circle class="box" cx="60" cy="95" r="20"/><text x="60" y="100" text-anchor="middle">0</text>
+<circle class="box" cx="160" cy="95" r="20"/><text x="160" y="100" text-anchor="middle">1</text>
+<circle class="box" cx="260" cy="95" r="20"/><text x="260" y="100" text-anchor="middle">3</text>
+<circle class="w" cx="360" cy="95" r="20"/><text x="360" y="100" text-anchor="middle">2</text>
+<circle class="w" cx="460" cy="95" r="20"/><text x="460" y="100" text-anchor="middle">4</text>
+<path class="ln" d="M82 95 L136 95" marker-end="url(#ar)"/><path class="ln" d="M182 95 L236 95" marker-end="url(#ar)"/>
+<path class="ln" d="M282 95 L336 95" marker-end="url(#ar)"/><path class="ln" d="M382 95 L436 95" marker-end="url(#ar)"/>
+<path class="lnA" d="M452 114 C435 175,390 175,375 113" marker-end="url(#arA)"/>
+</svg><figcaption>Rooms 3 and 4 both say "go to 2", so 2 has two ways in: it is the cycle's start and the duplicate.</figcaption></figure>
+<div class="part"><span class="tag tpl">Template (phase 1)</span>
+<pre><code class="language-python">slow = fast = head                 # 287: slow = fast = 0, step with nums[x]
+while fast and fast.next:          # 287: while True (a cycle is guaranteed)
+    slow = slow.next
+    fast = fast.next.next
+    if slow == fast:
+        return True                # 287: break, then phase 2
+return False                       # no meet check: slow is the middle</code></pre></div>
+<div class="part"><span class="tag tpl">My solution (287)</span>
+<pre><code class="language-python">slow = fast = 0
+while True:                        # a cycle is guaranteed
+    slow = nums[slow]
+    fast = nums[nums[fast]]
+    if slow == fast:
+        break
+start1, start2 = 0, slow           # phase 2: start and meeting point
+while start1 != start2:
+    start1 = nums[start1]
+    start2 = nums[start2]
+return start1                      # cycle start = the duplicate</code></pre></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul>
+<li>I wrote "fast walked a + b + c + b, therefore a = c". That assumes fast did exactly one extra lap. When the tail is longer than the loop, fast laps several times: <code>[1,3,4,2,2]</code> has a = 3, b = 1, c = 1, so a = c + one lap of 2. The general rule is a = c + full laps.</li>
+</ul></div>
+<div class="part"><span class="tag trick">Complexity</span> O(n) time, O(1) space. Without the trick: a set is O(n) space, sorting is O(n log n) and mutates the input.</div>
+</section>
+
+
+<section class="card" id="t11"><h2><span class="num">11</span>Trees</h2>
 <div class="part"><span class="tag trick">Core trick</span>
 <p style="margin:.2rem 0">Most answers come from <b>a DFS that returns something from the children</b> and updates a global or nonlocal best. Decide first: <q>WHAT SHOULD THIS RETURN?</q></p><ul>
 <li>Diameter: return the height, and the answer at a node is <code>lh + rh</code>. It may not pass through the root.</li>
@@ -404,7 +488,47 @@ def h(node):
 <div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>In goodNodes I returned <code>ans</code>, which didn't exist, and <code>return</code> with no value on None (it must be <code>return 0</code>).</li></ul></div>
 </section>
 
-<section class="card" id="t11"><h2><span class="num">11</span>Graphs: BFS / DFS / topo</h2>
+<section class="card" id="t12"><h2><span class="num">12</span>Tries <span class="tag weak">weak spot</span></h2>
+<div class="part when-box"><span class="tag when">When to use</span> prefix queries, many words against one dictionary, wildcard search, "longest word built one char at a time".</div>
+<div class="part"><span class="tag trick">Core tricks</span><ul>
+<li>A node is <code>children = {}</code> plus <code>is_end</code>. Insert, search and startsWith are the same walk. search returns <code>is_end</code>, startsWith returns True.</li>
+<li>Wildcard <code>.</code> (add &amp; search words): DFS over all children at that position.</li>
+</ul></div>
+<figure data-anim="trie"><svg viewBox="0 0 520 260" width="520">
+<text x="20" y="20" class="m">words: cat, car, cart, dog</text>
+<circle class="box" cx="240" cy="40" r="18"/><text x="240" y="44" text-anchor="middle" class="m">root</text>
+<circle class="box" cx="170" cy="90" r="16"/><text x="170" y="95" text-anchor="middle">c</text>
+<circle class="box" cx="320" cy="90" r="16"/><text x="320" y="95" text-anchor="middle">d</text>
+<circle class="box" cx="170" cy="140" r="16"/><text x="170" y="145" text-anchor="middle">a</text>
+<circle class="box" cx="320" cy="140" r="16"/><text x="320" y="145" text-anchor="middle">o</text>
+<circle class="g" cx="120" cy="190" r="16"/><text x="120" y="195" text-anchor="middle">t</text>
+<circle class="g" cx="220" cy="190" r="16"/><text x="220" y="195" text-anchor="middle">r</text>
+<circle class="g" cx="320" cy="190" r="16"/><text x="320" y="195" text-anchor="middle">g</text>
+<circle class="g" cx="220" cy="236" r="16"/><text x="220" y="241" text-anchor="middle">t</text>
+<line x1="227" y1="53" x2="181" y2="78" class="ln"/><line x1="253" y1="53" x2="309" y2="78" class="ln"/>
+<line x1="170" y1="106" x2="170" y2="124" class="ln"/><line x1="320" y1="106" x2="320" y2="124" class="ln"/>
+<line x1="160" y1="153" x2="130" y2="176" class="ln"/><line x1="180" y1="153" x2="210" y2="176" class="ln"/>
+<line x1="320" y1="156" x2="320" y2="174" class="ln"/><line x1="220" y1="206" x2="220" y2="220" class="ln"/>
+<circle class="g" cx="400" cy="60" r="8"/><text x="415" y="65" class="m">is_end = True</text>
+<text x="360" y="150" class="m">search("ca") → False</text>
+<text x="360" y="168" class="m">(node exists, not is_end)</text>
+<text x="360" y="192" class="m">startsWith("ca") → True</text>
+<text x="250" y="200" class="m">car</text><text x="250" y="244" class="m">cart</text>
+</svg></figure>
+<div class="part"><span class="tag tpl">Template</span>
+<pre><code class="language-python">class Node:
+    def __init__(s): s.children = {}; s.is_end = False
+
+def insert(w):
+    cur = root
+    for ch in w:
+        cur = cur.children.setdefault(ch, Node())
+    cur.is_end = True</code></pre></div>
+</section>
+
+<h2 class="group">Graphs</h2>
+
+<section class="card" id="t13"><h2><span class="num">13</span>Graphs: BFS / DFS / topo</h2>
 <div class="part when-box"><span class="tag when">When to use</span> grids (islands, flood fill, rotting oranges), dependencies, shortest steps (unweighted). "How do I know I started a new island?" When you hit an unvisited 1, start a DFS from it and count +1.</div>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li>BFS: <b>add to seen when enqueueing</b>, not when popping. Multi-source BFS (rotting oranges, 01 matrix): put all the sources in the queue first.</li>
@@ -454,7 +578,7 @@ def dfs(u):          # True = safe
 <div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>I wrote <code>states[i] == 1</code>, a comparison that does nothing. <code>set(u)</code> on a single item is wrong too: use <code>{u}</code>.</li></ul></div>
 </section>
 
-<section class="card" id="t12"><h2><span class="num">12</span>Weighted shortest paths</h2>
+<section class="card" id="t14"><h2><span class="num">14</span>Weighted shortest paths</h2>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li><b>Dijkstra</b> (network delay, min effort path): a heap of <code>(cost, node)</code>. Pop the smallest and skip it if it's stale or seen. Relax the neighbours. Min effort = the cost is <code>max(e, step)</code> instead of a sum.</li>
 <li><b>K stops</b> (cheapest flights): plain Dijkstra on cost is wrong. Do BFS by level, or Bellman-Ford with k+1 rounds that copy the prev array. The state must include the stops.</li>
@@ -471,7 +595,7 @@ while pq:
 <div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>In cheapest flights, pruning with <code>seen[child]</code> by cost alone drops paths that are pricier but use fewer stops.</li></ul></div>
 </section>
 
-<section class="card" id="t13"><h2><span class="num">13</span>Union-Find <span class="tag weak">weak spot</span></h2>
+<section class="card" id="t15"><h2><span class="num">15</span>Union-Find <span class="tag weak">weak spot</span></h2>
 <div class="part when-box"><span class="tag when">When to use</span> "are u and v already connected", redundant edge, number of components, grouping as you go (longest consecutive works too).</div>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li>Redundant connection: <q>keep adding edges. Before adding (u,v) ask: do u and v already reach each other?</q> With BFS it's O(n²), with DSU about O(n log n) or better.</li>
@@ -514,45 +638,9 @@ def union(a, b):
 <li>To count group sizes, count by <code>find(x)</code>, not <code>parents[x]</code> (parents can be stale), and best starts at 1 if nums is non-empty.</li></ul></div>
 </section>
 
-<section class="card" id="t14"><h2><span class="num">14</span>Tries <span class="tag weak">weak spot</span></h2>
-<div class="part when-box"><span class="tag when">When to use</span> prefix queries, many words against one dictionary, wildcard search, "longest word built one char at a time".</div>
-<div class="part"><span class="tag trick">Core tricks</span><ul>
-<li>A node is <code>children = {}</code> plus <code>is_end</code>. Insert, search and startsWith are the same walk. search returns <code>is_end</code>, startsWith returns True.</li>
-<li>Wildcard <code>.</code> (add &amp; search words): DFS over all children at that position.</li>
-</ul></div>
-<figure data-anim="trie"><svg viewBox="0 0 520 260" width="520">
-<text x="20" y="20" class="m">words: cat, car, cart, dog</text>
-<circle class="box" cx="240" cy="40" r="18"/><text x="240" y="44" text-anchor="middle" class="m">root</text>
-<circle class="box" cx="170" cy="90" r="16"/><text x="170" y="95" text-anchor="middle">c</text>
-<circle class="box" cx="320" cy="90" r="16"/><text x="320" y="95" text-anchor="middle">d</text>
-<circle class="box" cx="170" cy="140" r="16"/><text x="170" y="145" text-anchor="middle">a</text>
-<circle class="box" cx="320" cy="140" r="16"/><text x="320" y="145" text-anchor="middle">o</text>
-<circle class="g" cx="120" cy="190" r="16"/><text x="120" y="195" text-anchor="middle">t</text>
-<circle class="g" cx="220" cy="190" r="16"/><text x="220" y="195" text-anchor="middle">r</text>
-<circle class="g" cx="320" cy="190" r="16"/><text x="320" y="195" text-anchor="middle">g</text>
-<circle class="g" cx="220" cy="236" r="16"/><text x="220" y="241" text-anchor="middle">t</text>
-<line x1="227" y1="53" x2="181" y2="78" class="ln"/><line x1="253" y1="53" x2="309" y2="78" class="ln"/>
-<line x1="170" y1="106" x2="170" y2="124" class="ln"/><line x1="320" y1="106" x2="320" y2="124" class="ln"/>
-<line x1="160" y1="153" x2="130" y2="176" class="ln"/><line x1="180" y1="153" x2="210" y2="176" class="ln"/>
-<line x1="320" y1="156" x2="320" y2="174" class="ln"/><line x1="220" y1="206" x2="220" y2="220" class="ln"/>
-<circle class="g" cx="400" cy="60" r="8"/><text x="415" y="65" class="m">is_end = True</text>
-<text x="360" y="150" class="m">search("ca") → False</text>
-<text x="360" y="168" class="m">(node exists, not is_end)</text>
-<text x="360" y="192" class="m">startsWith("ca") → True</text>
-<text x="250" y="200" class="m">car</text><text x="250" y="244" class="m">cart</text>
-</svg></figure>
-<div class="part"><span class="tag tpl">Template</span>
-<pre><code class="language-python">class Node:
-    def __init__(s): s.children = {}; s.is_end = False
+<h2 class="group">Recursion &amp; optimisation</h2>
 
-def insert(w):
-    cur = root
-    for ch in w:
-        cur = cur.children.setdefault(ch, Node())
-    cur.is_end = True</code></pre></div>
-</section>
-
-<section class="card" id="t15"><h2><span class="num">15</span>Backtracking</h2>
+<section class="card" id="t16"><h2><span class="num">16</span>Backtracking</h2>
 <div class="part when-box"><span class="tag when">When to use</span> <q>AM I BUILDING THE SOLUTION STEP BY STEP AND DO THE CHOICES I MAKE NOW AFFECT WHAT CHOICES REMAIN?</q> All subsets, permutations, combinations, word search.</div>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li>Handle the base cases. For each choice: make the choice, explore, undo.</li>
@@ -585,7 +673,7 @@ def insert(w):
     sub.pop();           dfs(i + 1)   # undo, skip</code></pre></div>
 </section>
 
-<section class="card" id="t16"><h2><span class="num">16</span>Dynamic programming</h2>
+<section class="card" id="t17"><h2><span class="num">17</span>Dynamic programming</h2>
 <div class="part when-box"><span class="tag when">Ask first</span> <q>HOW DO I DEFINE MY STATE AND WHICH SMALLER STATES CAN PRODUCE ITS ANSWER?</q></div>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li>Very often the state is "the best answer <b>ending at i</b>" (Kadane, max product: track both max and min) or "starting at i / from i to the end" (house robber, decode ways, LIS).</li>
@@ -659,7 +747,7 @@ for x in nums:
 return len(tails)</code></pre>
 </section>
 
-<section class="card" id="t17"><h2><span class="num">17</span>Greedy</h2>
+<section class="card" id="t18"><h2><span class="num">18</span>Greedy</h2>
 <ul>
 <li>Jump game: track the farthest reach. Jump Game II: count the BFS "levels" of reach.</li>
 <li>Gas station: if the tank goes negative, restart from the next index. If total gas ≥ total cost, an answer exists.</li>
@@ -668,7 +756,9 @@ return len(tails)</code></pre>
 <li>Candy: one pass left→right, one pass right→left, take the max.</li>
 </ul></section>
 
-<section class="card" id="t18"><h2><span class="num">18</span>Design questions <span class="tag weak">weak spot</span></h2>
+<h2 class="group">Design &amp; extras</h2>
+
+<section class="card" id="t19"><h2><span class="num">19</span>Design questions <span class="tag weak">weak spot</span></h2>
 <div class="part"><span class="tag trick">Approach</span><ul>
 <li>Pick the data structure for each operation's complexity, then state the complexity of each op.</li>
 </ul></div>
@@ -693,7 +783,7 @@ class LRU:
         if len(s.d) &gt; s.cap: s.d.popitem(last=False)</code></pre></div>
 </section>
 
-<section class="card" id="t19"><h2><span class="num">19</span>Bits &amp; math (quick)</h2>
+<section class="card" id="t20"><h2><span class="num">20</span>Bits &amp; math (quick)</h2>
 <ul>
 <li><code>a ^ a = 0</code>, <code>a ^ 0 = a</code>, so XOR everything for single number / missing number.</li>
 <li><code>n &amp; (n-1)</code> drops the lowest set bit. Counting bits: <code>dp[i] = dp[i &gt;&gt; 1] + (i &amp; 1)</code>.</li>
@@ -707,7 +797,7 @@ for i in range(2, int(n ** 0.5) + 1):
         p[i*i::i] = [0] * len(range(i*i, n, i))</code></pre>
 </section>
 
-<section class="card" id="t20"><h2><span class="num">20</span>Python gotchas</h2>
+<section class="card" id="t21"><h2><span class="num">21</span>Python gotchas</h2>
 <ul>
 <li><code>heapq</code> is a min heap only. For a max heap, negate.</li>
 <li><code>deque.popleft()</code> is O(1). <code>list.pop(0)</code> is O(n).</li>
@@ -973,6 +1063,24 @@ A.lis=function(){
     if(lo===tails.length){tails.push(x);fr(x+' is bigger than every tail → append.',i,lo,'g')}
     else{var old=tails[lo];tails[lo]=x;fr('Replace '+old+' with '+x+' (smaller tail = more room later).',i,lo,'w')}});
   fr('LIS length = '+tails.length+'.');
+  return F};
+
+/* 14. Floyd on [1,3,4,2,2] */
+A.floyd=function(){
+  var nums=[1,3,4,2,2],P={0:60,1:160,3:260,2:360,4:460},Y=95,F=[];
+  function fr(cap,s1,s2,n1,n2,hit){var s=T(20,20,'nums = [1,3,4,2,2]: index i points to nums[i]','m','start');
+    [0,1,3,2,4].forEach(function(i){s+=C('n'+i,P[i],Y,20,hit===i?'g':(i===2||i===4?'w':'box'),i);s+=KT('v'+i,P[i]+(i===4?14:-10),Y+42,'→ '+nums[i],'m')});
+    s+=L(82,Y,136,Y,'ln','ar')+L(182,Y,236,Y,'ln','ar')+L(282,Y,336,Y,'ln','ar')+L(382,Y,436,Y,'ln','ar');
+    s+='<path class="lnA" d="M452 114 C435 175,390 175,375 113" marker-end="url(#arA)"/>';
+    if(s1!=null)s+=PTR('p1',P[s1]-12,Y-32,n1,'accent');
+    if(s2!=null)s+=PTR('p2',P[s2]+12,Y-32,n2,'bad');
+    F.push({cap:cap,svg:s})}
+  fr('Each index is a node; its value is the next node. 3 and 4 both point to 2.');
+  var sl=0,fa=0;fr('Phase 1: slow (s) and fast (f) both start at 0.',sl,fa,'s','f');
+  for(var k=0;k<10&&!(k&&sl===fa);k++){sl=nums[sl];fa=nums[nums[fa]];
+    fr(sl===fa?'They meet at '+sl+'. Slow walked a + b = 4.':'slow = nums[slow] → '+sl+', fast = nums[nums[fast]] → '+fa+'.',sl,fa,'s','f',sl===fa?sl:null)}
+  var p=0,q=sl,m=0;fr('Phase 2: p restarts at 0, q stays at the meeting point '+q+'. Both move 1.',p,q,'p','q');
+  while(p!==q){p=nums[p];q=nums[q];m++;fr(p===q?'They meet at '+p+' after '+m+' steps (= a). 2 is the duplicate.':'p → '+p+', q → '+q+'.',p,q,'p','q',p===q?p:null)}
   return F};
 
 /* engine: keyed patch so moved items glide */
