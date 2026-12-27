@@ -579,8 +579,18 @@ def dfs(u):          # True = safe
 </section>
 
 <section class="card" id="t14"><h2><span class="num">14</span>Weighted shortest paths</h2>
+<div class="part when-box"><span class="tag when">When to use</span> the cheapest path where steps cost different amounts. <b>Dijkstra fits when extending a path can never make it cheaper</b> (cost = sum of non-negative weights, or the max so far).</div>
+<table><tr><th>Step costs</th><th>Use</th><th>Time</th></tr>
+<tr><td>all equal</td><td>BFS</td><td>O(V + E)</td></tr>
+<tr><td>non-negative (sum or max)</td><td>Dijkstra</td><td>O(E log V)</td></tr>
+<tr><td>can be negative, or "at most k edges"</td><td>Bellman-Ford</td><td>O(V·E), O(k·E)</td></tr>
+<tr><td>all pairs, small n</td><td>Floyd-Warshall</td><td>O(n³)</td></tr></table>
 <div class="part"><span class="tag trick">Core tricks</span><ul>
 <li><b>Dijkstra</b> (network delay, min effort path): a heap of <code>(cost, node)</code>. Pop the smallest and skip it if it's stale or seen. Relax the neighbours. Min effort = the cost is <code>max(e, step)</code> instead of a sum.</li>
+<li><b>Swim in Rising Water (778):</b> Dijkstra where the path cost is the <b>max height so far</b>, not the sum: <code>cost = max(grid[nr][nc], s)</code>. O(n² log n) time, O(n²) space.</li>
+<li>Why not plain BFS: it finalises a cell by <b>fewest steps</b>, but a longer path can stay lower. Why not memoized DFS: <code>t(cell) = max(grid, min(neighbours))</code> is <b>circular</b> (neighbours depend on you), so there's no order to fill it in. A heap gives that order: the cheapest unfinished cell is final.</li>
+<li>Alternative for 778: binary search the water level t, and DFS "can I reach the end using only cells ≤ t". Also O(n² log n).</li>
+<li><b>Mark seen on push or on pop?</b> For a <b>max</b> cost, on push is fine: later pops have s' ≥ s, so <code>max(grid, s')</code> can't beat <code>max(grid, s)</code>. For a <b>sum</b>, mark on pop: <code>s' + w'</code> can beat <code>s + w</code>.</li>
 <li><b>K stops</b> (cheapest flights): plain Dijkstra on cost is wrong. Do BFS by level, or Bellman-Ford with k+1 rounds that copy the prev array. The state must include the stops.</li>
 <li><b>Floyd-Warshall</b> for all pairs with a small n: <code>d[i][j] = min(d[i][j], d[i][k] + d[k][j])</code> with k as the outer loop.</li>
 </ul></div>
@@ -592,6 +602,21 @@ while pq:
     dist[u] = d
     for v, w in g[u]:
         if v not in dist: heapq.heappush(pq, (d + w, v))</code></pre></div>
+<div class="part"><span class="tag tpl">My solution (778)</span>
+<pre><code class="language-python">m, n = len(grid), len(grid[0])
+swim = [[float('inf')] * n for _ in range(m)]
+swim[-1][-1] = grid[-1][-1]
+h = [(swim[-1][-1], (m - 1, n - 1))]
+seen = {(m - 1, n - 1)}                # on push: safe because cost is a max
+while h:
+    s, (r, c) = heapq.heappop(h)
+    for dr, dc in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+        nr, nc = r + dr, c + dc
+        if 0 &lt;= nr &lt; m and 0 &lt;= nc &lt; n and (nr, nc) not in seen:
+            swim[nr][nc] = max(grid[nr][nc], s)   # max so far, not s + w
+            heapq.heappush(h, (swim[nr][nc], (nr, nc)))
+            seen.add((nr, nc))
+return swim[0][0]</code></pre></div>
 <div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>In cheapest flights, pruning with <code>seen[child]</code> by cost alone drops paths that are pricier but use fewer stops.</li></ul></div>
 </section>
 
