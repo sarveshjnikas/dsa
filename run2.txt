@@ -892,6 +892,38 @@ SPACE:  O(1)
 
 ---------------------------------------------------------------
 
+class Solution:
+    def swimInWater(self, grid):
+        m, n = len(grid), len(grid[0])
+        swim = [[float('inf')]*n for _ in range(m)]
+        swim[-1][-1] = grid[-1][-1]
+        h = [(swim[-1][-1], (m-1, n-1))]
+        directions = [(0,1),(0,-1),(1,0),(-1,0)]
+
+        seen = {(m-1, n-1)}
+        while h:
+            s, (r, c) = heapq.heappop(h)
+            for dr, dc in directions:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < m and 0 <= nc < n and (nr, nc) not in seen:
+                    print(nr, nc, s)
+                    swim[nr][nc] = max(grid[nr][nc], s)
+                    heapq.heappush(h, (swim[nr][nc], (nr, nc)))
+                    seen.add((nr, nc))
+        return swim[0][0]
+Time:   Processing N^2 elements with heap of N^2 elements. That is O(N^2 * 2logN) = O(N^2 * logN)
+Space:  O(N^2)
+
+---------------------------------------------------------------
+
+class Solution:
+    def rob(self, nums):
+        
+        return
+
+
+---------------------------------------------------------------
+
 
 class Solution:
     def longestValidParentheses(self, s):
