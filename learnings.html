@@ -373,7 +373,7 @@ def add(x):
         heapq.heappush(lo, -heapq.heappop(hi))
 def median():
     return -lo[0] if len(lo) &gt; len(hi) else (-lo[0] + hi[0]) / 2</code></pre></div>
-<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>TimeMap doesn't need a heap at all, since timestamps arrive increasing. Use list append plus binary search (heappush there isn't even guaranteed to keep the list sorted).</li></ul></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>TimeMap doesn't need a heap at all, since timestamps arrive increasing. Use list append plus binary search (heappush there isn't even guaranteed to keep the list sorted).</li><li>I checked <code>h[-1]</code> as if a heap were a sorted list. <b>Only <code>h[0]</code> is guaranteed</b> (the min); <code>h[-1]</code> is just the last slot. Push 5, 1, 2 and the list is <code>[1, 5, 2]</code>: <code>h[-1]</code> is 2, neither the min nor the max.</li></ul></div>
 </section>
 
 <h2 class="group">Linked structures</h2>

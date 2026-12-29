@@ -23,4 +23,21 @@ class Solution:
         not_rob_first = dfs(1, 1)
 
         return max(rob_first, not_rob_first)
-        
+
+TIME:   O(N)
+SPACE:  O(N)
+
+----------------------------------------------------------------------------------------
+
+class Solution:
+    def topKFrequent(self, words,k):
+        freq = Counter(words)
+        h = [(-count, word) for word, count in freq.items()]
+        heapq.heapify(h)
+        return [heapq.heappop(h)[1] for _ in range(k)]
+
+
+TIME:   O(N + K*logN)
+SPACE:  O(K)
+
+----------------------------------------------------------------------------------------
