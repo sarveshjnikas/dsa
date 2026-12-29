@@ -1,0 +1,26 @@
+class Solution:
+    def rob(self, nums):
+        if len(nums) <= 2:
+            return max(nums)
+        memo = {}
+        def dfs(i, can_rob_last):
+            if (i,can_rob_last) in memo:
+                return memo[(i,can_rob_last)]
+            
+            if i == len(nums) - 1:
+                return nums[i] if can_rob_last else 0
+
+            if i > len(nums) - 1:
+                return 0
+
+            b = nums[i] + dfs(i + 2, can_rob_last)
+            a = dfs(i + 1, can_rob_last)
+            c = max(a,b)
+            memo[(i, can_rob_last)] = c
+            return c
+
+        rob_first = nums[0] + dfs(2, 0)
+        not_rob_first = dfs(1, 1)
+
+        return max(rob_first, not_rob_first)
+        
