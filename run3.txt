@@ -114,3 +114,34 @@ TIME:  O(amount × coins)
 SPACE: O(amount × coins)
 ----------------------------------------------------------------------------------------
 
+# THERE IS A STANDARD ALGORITHM FOR SOLVING SUCH PROBLEMS CALLED PRIM'S ALGORITHM
+# FINDS A MINIMUM SPANNING TREE OF A CONNECTED, WEIGHTED, AND UNDIRECTED GRAPH
+# --> START FROM A VERTEX. 
+# --> FIND THE MINIMUM WEIGHT EDGE CONNECTING YOUR TREE TO AN UNVISITED VERTEX.
+# --> ADD THAT EDGE AND VERTEX. 
+# --> REPEAT UNTIL ALL VERTICES ARE INCLUDED
+
+class Solution:
+    def minCostConnectPoints(self, points):
+        h = [(0, points[0])]  
+        seen = set()
+        cost = 0
+
+        while h:
+            ct, (xi, yi) = heapq.heappop(h)
+            if (xi, yi) in seen:
+                continue
+
+            seen.add((xi,yi))
+            cost += ct
+
+            for (xj,yj) in points:
+                if (xj, yj) not in seen:
+                    md = abs(xi-xj) + abs(yi-yj)
+                    heapq.heappush(h, (md, (xj, yj)))
+        return cost
+
+TIME:  O(V^2 * logV)
+SPACE: O(V^2)
+
+----------------------------------------------------------------------------------------
