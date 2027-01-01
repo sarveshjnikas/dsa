@@ -617,6 +617,31 @@ while h:
             heapq.heappush(h, (swim[nr][nc], (nr, nc)))
             seen.add((nr, nc))
 return swim[0][0]</code></pre></div>
+<div class="part when-box"><span class="tag when">Prim's (1584): when to use</span> connect <b>all</b> points as cheaply as possible (minimum spanning tree). Think of laying cable between houses: each time, connect the house closest to <b>any</b> house already on the network, and pay only for that one new cable.</div>
+<table><tr><th>A(0,0) B(1,0) C(2,0) Z(10,0), on the network</th><th>Cheapest new cable</th><th>Joins</th></tr>
+<tr><td>A</td><td>A–B = 1</td><td>B</td></tr>
+<tr><td>A, B</td><td>B–C = 1</td><td>C</td></tr>
+<tr><td>A, B, C</td><td>C–Z = 8</td><td>Z (the outlier just joins last), total 10</td></tr></table>
+<div class="part"><span class="tag tpl">My solution (Prim's, 1584)</span>
+<pre><code class="language-python">h = [(0, points[0])]                  # any start works
+seen = set()
+cost = 0
+while h:
+    ct, (xi, yi) = heapq.heappop(h)
+    if (xi, yi) in seen: continue     # already joined by a cheaper cable
+    seen.add((xi, yi))                # mark on pop: this is when it joins
+    cost += ct
+    for xj, yj in points:
+        if (xj, yj) not in seen:
+            md = abs(xi - xj) + abs(yi - yj)
+            heapq.heappush(h, (md, (xj, yj)))   # just the cable, not cost + md
+return cost</code></pre>
+<p style="margin:.3rem 0 0">Same shape as Dijkstra, one difference: Dijkstra pushes the <b>whole path</b> (<code>d + w</code>), Prim's pushes only the <b>one edge</b> (<code>w</code>). No union-find needed; that's Kruskal's.</p>
+<p style="margin:.3rem 0 0">Time O(V² log V), space O(V²): every point that joins pushes up to V cables, so the heap sees up to V² entries, and log V² = 2 log V.</p></div>
+<div class="part pit-box"><span class="tag pit">My pitfalls (Prim's)</span><ul>
+<li>I pushed <code>cost + md</code>, which is Dijkstra thinking.</li>
+<li>I didn't skip points that had already joined. The same point sits in the heap once per house that offered it a cable, so it got paid for more than once.</li>
+<li><code>seen = {}</code> is a dict, not a set. Use <code>set()</code>.</li></ul></div>
 <div class="part pit-box"><span class="tag pit">My pitfall</span><ul><li>In cheapest flights, pruning with <code>seen[child]</code> by cost alone drops paths that are pricier but use fewer stops.</li></ul></div>
 </section>
 
@@ -708,6 +733,7 @@ def union(a, b):
 <li>Edit distance options: replace = <code>1 + dp(i+1, j+1)</code>, delete = <code>1 + dp(i+1, j)</code>, insert = <code>1 + dp(i, j+1)</code>.</li>
 <li>Grid: treat (i, j) as the <b>bottom-right corner</b> (maximal square = 1 + min of the three neighbours).</li>
 <li>Coin change / perfect squares: <code>dp[a] = min(dp[a-c] + 1)</code>, starting from <code>inf</code>.</li>
+<li><b>Coin Change II</b> (count combinations, order doesn't matter): the amount alone isn't enough state. Add the <b>coin index</b> and never go back to an earlier coin, so each combination is counted exactly once. Two choices: <b>use</b> this coin again (stay on the index) or <b>skip</b> it for good (index + 1).</li>
 <li>Word break: <q>it matters where we split the first word</q>. <code>dp[i]</code> is true if some word ends exactly at i and dp at its start is true.</li>
 <li>Palindromes: expand around the center (odd and even), or <code>dp[i][j]</code> on intervals.</li>
 <li>Memo top-down first (cleaner to think about), then convert if needed.</li>
@@ -743,6 +769,21 @@ def dp(i, j):
     if j == len(b): return len(a) - i
     if a[i] == b[j]: return dp(i + 1, j + 1)
     return 1 + min(dp(i + 1, j + 1), dp(i + 1, j), dp(i, j + 1))</code></pre></div>
+<div class="part"><span class="tag tpl">Template (count combinations: Coin Change II)</span>
+<pre><code class="language-python">store = {}
+def dfs(amount, index):
+    if amount == 0: return 1
+    if amount &lt; 0 or index == len(coins): return 0
+    if (amount, index) in store: return store[(amount, index)]
+    use = dfs(amount - coins[index], index)    # stay on this coin
+    skip = dfs(amount, index + 1)              # never use it again
+    store[(amount, index)] = use + skip
+    return use + skip
+return dfs(amount, 0)</code></pre>
+<p style="margin:.3rem 0 0">Time and space: O(amount × coins).</p></div>
+<div class="part pit-box"><span class="tag pit">My pitfall</span><ul>
+<li>I used only <code>amount</code> as the state, which counts <b>orderings</b>. Amount 3 with coins <code>[1, 2]</code> gave 3 (1+1+1, 1+2, 2+1) instead of 2.</li>
+<li>Then I looped over every later coin inside each state. Correct, but it pays for coins twice: O(amount × coins²). Use / skip makes each state O(1).</li></ul></div>
 <div class="part pit-box"><span class="tag pit">Not done yet: LIS in n log n</span>
 <p style="margin:.3rem 0 0">Keep <code>tails</code>, where <code>tails[k]</code> = the smallest tail of an increasing subsequence of length k+1. For each x, <code>bisect_left(tails, x)</code>: replace at that index, or append. Answer = <code>len(tails)</code>.</p></div>
 <figure data-anim="lis"><svg viewBox="0 0 560 180" width="560">

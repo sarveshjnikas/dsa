@@ -81,3 +81,36 @@ TIME:   O(log(m*n))
 SPACE:  O(1)
 
 ----------------------------------------------------------------------------------------
+
+
+----------------------------------------------------------------------------------------
+
+class Solution:
+    def change(self, amount: int, coins: list[int]) -> int:
+        store = {}
+        def dfs(amount, index):
+            if (amount, index) in store:
+                return store[(amount, index)]
+
+            if amount < 0 or index >= len(coins):
+                return 0
+
+            if amount == 0:
+                return 1
+
+            ct = 0
+            for coin in coins[i:]:
+                b = dfs(amount - coin, index + 1)
+                ct = ct + b
+
+            store[(amount, index)] = ct
+            return ct
+        return dfs(amount, 0)
+        
+# THIS ONE NEEDED THE DUPLICATE HANDING. (1,2) AND (2,1) BOTH CONSTITUTE ONE COMBINATION. 
+# THE TRICK IS TO NOT LOOK BACK. SO EVERY COMBINATION IS COUNTED ONLY ONCE
+
+TIME:  O(amount × coins)
+SPACE: O(amount × coins)
+----------------------------------------------------------------------------------------
+
