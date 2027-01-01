@@ -82,9 +82,6 @@ SPACE:  O(1)
 
 ----------------------------------------------------------------------------------------
 
-
-----------------------------------------------------------------------------------------
-
 class Solution:
     def change(self, amount: int, coins: list[int]) -> int:
         store = {}
@@ -143,5 +140,34 @@ class Solution:
 
 TIME:  O(V^2 * logV)
 SPACE: O(V^2)
+
+----------------------------------------------------------------------------------------
+
+class Solution:
+    def reorganizeString(self, s):
+        freq = Counter(s)
+        h = [(-freq[item], item) for item in freq]
+        heapq.heapify(h)
+        s = ""
+        print(h)
+        while h:
+            ct, ms = heapq.heappop(h)
+            if s and s[-1] == ms:
+                ct1, ms1 = heapq.heappop(h)
+                if -ct1+1 !=0:
+                    heapq.heappush(h, (-ct1+1, ms1))
+
+                s = s + ms1
+                if ct != 0:
+                    heapq.heappush(h, (ct, ms))
+            else:
+                s = s + ms
+                if -ct+1 != 0:
+                    heapq.heappush(h, (-ct+1, ms))
+        return s
+
+TIME:  O(N)
+SPACE: O(N) for the output, constant extra space
+
 
 ----------------------------------------------------------------------------------------
