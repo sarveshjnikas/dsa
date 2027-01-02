@@ -218,6 +218,26 @@ class Solution:
             row.reverse()
         return matrix
 
+TIME:  O(N^2)
+SPACE: O(1) 
+----------------------------------------------------------------------------------------
+
+class Solution:
+    def minSubArrayLen(self, target, nums):
+        best = float('inf')
+        left = 0
+        s = 0
+        for right in range(len(nums)):
+            s += nums[right]
+            while s >= target:
+                best = min(best, right - left + 1)
+                s = s - nums[left]
+                left += 1
+        return best if best != float('inf') else 0
+
+TIME:  O(N^2)
+SPACE: O(1) 
+
 ----------------------------------------------------------------------------------------
 
 class Solution:
