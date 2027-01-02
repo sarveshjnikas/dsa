@@ -206,3 +206,33 @@ SPACE: O(1)
 ----------------------------------------------------------------------------------------
 
 # STANDARD WAY: 90 DEGREE CLOCKWISE ROTATE =  TRANSPOSE + REVERSE ROWS?
+class Solution:
+    def rotate(self, matrix):
+        # TAKING IN PLACE TRANSPOSE OF A MATRIX:
+        n = len(matrix)
+        for i in range(n):
+            for j in range(i, n):
+                matrix[i][j], matrix[j][i] = matrix[j][i],  matrix[i][j] 
+
+        for row in matrix:
+            row.reverse()
+        return matrix
+
+----------------------------------------------------------------------------------------
+
+class Solution:
+    def pathSum(self, root, targetsum):        
+
+        def dfs(node, target):
+            if not node:
+                return 1 if not target else 0
+
+            ctl = dfs(node.left, target-node.val)
+            ctr = dfs(node.right, target-node.val)
+
+            return ctl + ctr
+
+        return dfs(root, targetsum)
+
+
+----------------------------------------------------------------------------------------
