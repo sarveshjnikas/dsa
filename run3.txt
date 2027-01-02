@@ -235,10 +235,42 @@ class Solution:
                 left += 1
         return best if best != float('inf') else 0
 
-TIME:  O(N^2)
+TIME:  O(N)
 SPACE: O(1) 
 
 ----------------------------------------------------------------------------------------
+import heapq
+class Solution:
+    def longestOnes(self, nums, k):
+        best = 0
+        left = 0
+        h = []
+        for right in range(len(nums)):
+            if nums[right] == 1:
+                best = max(best, right - left + 1)
+                continue
+            
+            if len(h) < k:
+                heapq.heappush(h, right)
+                best = max(best, right - left + 1)
+                continue
+
+            if len(h) == k:
+                left = 1 + heapq.heappop(h) if k != 0 else right + 1
+                best = max(best, right - left + 1)
+                if k != 0:
+                    heapq.heappush(h, right)
+        return best
+
+TIME:  O(N*logK)
+SPACE: O(K) 
+
+
+----------------------------------------------------------------------------------------
+
+
+
+
 
 class Solution:
     def pathSum(self, root, targetsum):        
